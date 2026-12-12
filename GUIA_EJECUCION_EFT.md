@@ -3,7 +3,11 @@
 Guion paso a paso para ejecutar y demostrar **los 12 indicadores de la rúbrica (100%)** durante la Evaluación Final Transversal (5 horas, individual, AWS Academy Learner Lab).
 
 > **Ejecución automatizada paso a paso (recomendada para la presentación en vivo):**
-> Puedes ejecutar todo el despliegue y pruebas con pausas interactivas usando `./scripts/demo_eft.sh all` (**NO incluye `destroy`**, deja la infraestructura activa en AWS para que el docente la revise), y al terminar ejecutar `./scripts/demo_eft.sh destroy` aparte:
+> - `./scripts/demo_eft.sh all` — ejecuta todo el despliegue y pruebas **con pausas (`ENTER`)** entre fases (NO incluye `destroy`).
+> - `./scripts/demo_eft.sh auto` — ejecuta todo el despliegue y pruebas **sin intervención ni pausas** de principio a fin (NO incluye `destroy`).
+> - `./scripts/demo_eft.sh destroy` — desmantela toda la infraestructura aparte cuando termines la revisión.
+>
+> También puedes invocar cada fase individualmente:
 > ```bash
 > ./scripts/demo_eft.sh bootstrap   # Verifica AWS y crea buckets S3 (tfstate + assets)
 > ./scripts/demo_eft.sh validate    # init, fmt, validate y plan de dev/qa/staging/prod
