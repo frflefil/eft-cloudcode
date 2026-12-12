@@ -70,6 +70,23 @@ get_account_id() {
   aws sts get-caller-identity --query Account --output text 2>/dev/null || echo "<ACCOUNT_ID>"
 }
 
+check_aws_credentials() {
+  local current_phase="$1"
+  if ! aws sts get-caller-identity >/dev/null 2>&1; then
+    echo -e "\n${RED}${BOLD}================================================================================${NC}"
+    echo -e "${RED}${BOLD}  [CREDENCIALES AWS VENCIDAS O INVÁLIDAS]${NC}"
+    echo -e "${RED}${BOLD}================================================================================${NC}"
+    echo -e "${YELLOW}El token temporal de AWS Academy Learner Lab caducó o ~/.aws/credentials no es válido.${NC}"
+    echo -e "${YELLOW}No se ha perdido ningún avance: tu terraform.tfstate sigue intacto en S3.${NC}\n"
+    echo -e "Pasos para recuperar en 30 segundos:"
+    echo -e "  1. En AWS Academy Learner Lab haz clic en 'Start Lab' hasta que el círculo esté en verde."
+    echo -e "  2. Copia las nuevas credenciales desde 'AWS Details -> AWS CLI -> Show' en ~/.aws/credentials."
+    echo -e "  3. Reanuda exactamente en esta fase ejecutando:"
+    echo -e "       ${BOLD}./scripts/demo_eft.sh ${current_phase}${NC}\n"
+    exit 1
+  fi
+}
+
 pause_step() {
   if [[ "${AUTO_MODE}" == "false" ]]; then
     echo ""
@@ -132,6 +149,7 @@ wait_backend_nodes() {
 # FASE 1: BOOTSTRAP BACKEND S3
 # ------------------------------------------------------------------------------
 phase_bootstrap() {
+  check_aws_credentials "bootstrap"
   banner "FASE 1 — Verificación AWS Learner Lab y Bootstrap de Backend Remoto S3 (IE2.3.1)"
   aws sts get-caller-identity | tee "${EVID_DIR}/01_aws_identity.txt"
   terraform version | tee "${EVID_DIR}/01_terraform_version.txt"
@@ -155,6 +173,7 @@ phase_bootstrap() {
 # FASE 2: INIT, FMT, VALIDATE Y PLAN MULTI-AMBIENTE (4 AMBIENTES)
 # ------------------------------------------------------------------------------
 phase_validate() {
+  check_aws_credentials "validate"
   banner "FASE 2 — Init Backend S3, Formato, Validación y Planes Multi-Ambiente (IL2.1 / IE5.2)"
   terraform init -reconfigure -input=false -backend-config=backend/dev.hcl | tee "${EVID_DIR}/02_terraform_init.txt"
   terraform fmt -check -recursive | tee "${EVID_DIR}/02_terraform_fmt.txt"
@@ -180,6 +199,7 @@ phase_validate() {
 # FASE 3: APPLY EN VIVO (AMBIENTE DEV)
 # ------------------------------------------------------------------------------
 phase_apply() {
+  check_aws_credentials "apply"
   banner "FASE 3 — Despliegue en Vivo de Infraestructura dev en AWS (IL2.1 / IE3.1)"
   terraform plan -input=false -no-color -var-file=environments/dev.tfvars -out=dev.tfplan
   terraform apply -input=false -no-color dev.tfplan | tee "${EVID_DIR}/03_terraform_apply_dev.txt"
@@ -210,6 +230,7 @@ phase_apply() {
 # FASE 4: TESTS EN VIVO (ALB WEB, DOCKER ROUND-ROBIN, S3 ASSETS, S3 STATE, RDS)
 # ------------------------------------------------------------------------------
 phase_test() {
+  check_aws_credentials "test"
   banner "FASE 4 — Pruebas Operativas en Vivo sobre AWS (IE3.1 / IE2.3.1 / IL4.1)"
 
   local web_url api_url bucket_assets rds_endpoint rds_host rds_port account_id state_bucket
@@ -303,6 +324,7 @@ PYEOF
 # FASE 5: SIMULACIÓN Y CORRECCIÓN DE DRIFT (IE2.3.2 — 10%)
 # ------------------------------------------------------------------------------
 phase_drift() {
+  check_aws_credentials "drift"
   banner "FASE 5 — Simulación, Detección y Corrección de Discrepancias / Drift (IE2.3.2)"
 
   local sg_web_id
@@ -339,6 +361,7 @@ phase_drift() {
 # FASE 6: DEBUGGING EN VIVO (IL3.3.1 / IL3.3.2 — 15%)
 # ------------------------------------------------------------------------------
 phase_debug() {
+  check_aws_credentials "debug"
   banner "FASE 6 — Técnicas de Debugging: terraform console, TF_LOG y Validaciones (IL3.3)"
 
   {
@@ -378,6 +401,7 @@ phase_debug() {
 # FASE 7: ÍTEM II — MODIFICACIÓN EN CALIENTE Y PARAMETRIZACIÓN AVANZADA
 # ------------------------------------------------------------------------------
 phase_item2() {
+  check_aws_credentials "item2"
   banner "FASE 7 — Ítem II: Modificación Parametrizada en Vivo (Escalar a 3 Backends + Regla SG 8080)"
 
   local extra_policy='[{"nombre":"metrics-8080","descripcion":"Puerto telemetria interno parametrizado en Item II","from_port":8080,"to_port":8080,"protocol":"tcp","cidr_blocks":["10.40.0.0/16"],"ambientes":["dev"]}]'
@@ -494,6 +518,7 @@ EOF
 # FASE 8: DESTROY CONTROLADO (IL2.1.2)
 # ------------------------------------------------------------------------------
 phase_destroy() {
+  check_aws_credentials "destroy"
   banner "FASE 8 — Desmantelamiento Completo del Ciclo de Vida (terraform destroy)"
 
   {
