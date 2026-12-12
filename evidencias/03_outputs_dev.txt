@@ -1,8 +1,8 @@
-alb_backends_api_url = "http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com"
-alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com"
+alb_backends_api_url = "http://duoc-caro-flefil-dev-api-1802301797.us-east-1.elb.amazonaws.com"
+alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-2139265999.us-east-1.elb.amazonaws.com"
 backends_docker_ids = [
-  "i-0903871004f8e904c",
-  "i-0da0fcd176e137963",
+  "i-073fa9d5f0e41baba",
+  "i-091bb67ebc871d14a",
 ]
 cuenta_aws_y_region = {
   "account_id" = "897457304579"
@@ -69,11 +69,11 @@ s3_assets_bucket = {
   "manifest_key" = "manifests/dev-platform.json"
 }
 security_groups_ids = {
-  "alb_api" = "sg-0dbe0183cae219401"
-  "alb_web" = "sg-09aec26b325b26c2e"
-  "backend" = "sg-0795becab2bb72b52"
-  "rds" = "sg-0d568da9f236af00d"
-  "static_web" = "sg-0ccb4243a4143c561"
+  "alb_api" = "sg-0d2535d446a7d973f"
+  "alb_web" = "sg-070d1ab82f138f7f8"
+  "backend" = "sg-09648d9022d535873"
+  "rds" = "sg-082dcd60a658ce16e"
+  "static_web" = "sg-0d8b5daf723d7af60"
 }
-servidor_estatico_id = "i-037e9642ea664cad0"
+servidor_estatico_id = "i-0676eec9602dd7a59"
 subredes_datos_estado = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng"

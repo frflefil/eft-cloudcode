@@ -1,66 +1,66 @@
 === [1] Plan de Modificación en Caliente (cantidad_backends_override=3 + politicas_seguridad_extra) ===
-random_id.snapshot_suffix: Refreshing state... [id=LP1-3g]
+random_id.snapshot_suffix: Refreshing state... [id=vMrojA]
 random_password.db_password: Refreshing state... [id=none]
 data.http.mi_ip: Reading...
 data.http.mi_ip: Read complete after 0s [id=https://checkip.amazonaws.com]
 data.aws_availability_zones.available: Reading...
+data.aws_region.current: Reading...
 data.aws_ami.ubuntu: Reading...
 data.aws_caller_identity.current: Reading...
-data.aws_region.current: Reading...
-module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a5289715aaef7201]
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-07e03edd11277888a]
 data.aws_region.current: Read complete after 0s [id=us-east-1]
 data.aws_caller_identity.current: Read complete after 0s [id=897457304579]
 data.aws_s3_bucket.assets: Reading...
 data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
-data.aws_s3_bucket.assets: Read complete after 0s [id=duoc-caro-flefil-assets-897457304579]
+data.aws_s3_bucket.assets: Read complete after 1s [id=duoc-caro-flefil-assets-897457304579]
 aws_s3_object.banner_institucional: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
 aws_s3_object.platform_manifest: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
 data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
-module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-028bad11067011e91]
-module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0e1fa950c82a57009]
-module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-018975c18b83e5af1]
-aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27]
-module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-02f9fbf9c8ab6a24a]
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0dbe0183cae219401]
-module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0ce9ad9d27de2e50f]
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-09aec26b325b26c2e]
-aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69]
-module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-017cdcaea79d04de8]
-module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0a84544da94ddb19b]
-module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-0a453ee54c1e94e4d]
-module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-039cb3e8843324ef2]
-module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0144e118b28a33e6f]
-module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-05630c0f24f5bc2d6]
-module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-00aac6e608ca18d2a]
-module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09be8a5a0bf2a36f8]
-module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-02276e36dd2911bd5]
-module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-02da83317e63ecf94]
-module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0b9c26142c5e0d74c]
-module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-2050117020]
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3703823969]
-module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-687756607]
-module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-87338569]
-module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0ccb4243a4143c561]
-module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-0795becab2bb72b52]
-module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0c6ce2e22319b22b7]
-module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0940f1d389592508a]
-module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-039cb3e8843324ef21080289494]
-module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b3f39be121a08f8e]
-module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-06bc932cdf304923e]
-module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09be8a5a0bf2a36f81080289494]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-079184b5e7bf49b6d]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0d17c1647d7e57838]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0431c5820833a67d7]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-0b5757528f9a58d7f]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-088a0faee50b6f2a9]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-00cc32e0b04cd63ed]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-093a51da445a69591]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-05db6e3411939ad4c]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-088d01a778c3d6979]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0363000d281e7cfe6]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-0aa676ba4e3011102]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-07296e825997c47a4]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0c4fff46de1950c95]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0bd3b756ecc9d57c6]
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-070d1ab82f138f7f8]
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0d2535d446a7d973f]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-00cc32e0b04cd63ed1080289494]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-05db6e3411939ad4c1080289494]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-08bbd2d16df48ed70]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0ec574ae0d866da29]
 aws_db_subnet_group.rds_datos[0]: Refreshing state... [id=duoc-caro-flefil-dev-rds-datos-sng]
-module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-0d568da9f236af00d]
-module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-037e9642ea664cad0]
-module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0903871004f8e904c]
-module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-0da0fcd176e137963]
-aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
-aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
-aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901]
-aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e]
-aws_db_instance.mysql: Refreshing state... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI]
-aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
-aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80]
-aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-05fd4be94da1cb87e]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-001ead4cef43d2a0a]
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-4194758400]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-09648d9022d535873]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-1761352228]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3030908039]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-1867341966]
+module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0d8b5daf723d7af60]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0aadab4426d96bbaa]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-093961d59db823aa9]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-082dcd60a658ce16e]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-073fa9d5f0e41baba]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-091bb67ebc871d14a]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-0676eec9602dd7a59]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374]
+aws_db_instance.mysql: Refreshing state... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU]
+aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/27e18bb513089374/99b958d383ac81b2]
+aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff/376be51db38c6591]
+aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-091bb67ebc871d14a,80]
+aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-073fa9d5f0e41baba,80]
+aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e,i-0676eec9602dd7a59,80]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -74,7 +74,7 @@ Terraform will perform the following actions:
       + id               = (known after apply)
       + port             = 80
       + region           = "us-east-1"
-      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69"
+      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987"
       + target_id        = (known after apply)
     }
 
@@ -89,13 +89,13 @@ Terraform will perform the following actions:
       ~ etag                                  = "b660a5efef3a5960c8dfc9a83c448920" -> "be5384ae847518344c5b545691d6decc"
         id                                    = "duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json"
         tags                                  = {}
-      ~ version_id                            = "LuSphutFquxHHoH01ydWJdjT.hHsXlLl" -> (known after apply)
+      ~ version_id                            = "eAmaDjL6rwcGkW84EODo2CYCOCglJzdh" -> (known after apply)
         # (27 unchanged attributes hidden)
     }
 
   # module.backend_sg.aws_security_group.this will be updated in-place
   ~ resource "aws_security_group" "this" {
-        id                     = "sg-0795becab2bb72b52"
+        id                     = "sg-09648d9022d535873"
       ~ ingress                = [
           + {
               + cidr_blocks      = [
@@ -131,9 +131,9 @@ Terraform will perform the following actions:
 
   # module.servidor_backend[0].aws_instance.this will be updated in-place
   ~ resource "aws_instance" "this" {
-        id                                   = "i-0903871004f8e904c"
-      ~ public_dns                           = "ec2-34-207-167-192.compute-1.amazonaws.com" -> (known after apply)
-      ~ public_ip                            = "34.207.167.192" -> (known after apply)
+        id                                   = "i-073fa9d5f0e41baba"
+      ~ public_dns                           = "ec2-3-83-173-67.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "3.83.173.67" -> (known after apply)
         tags                                 = {
             "Asignatura"  = "AUY1103-IaC-I"
             "Empresa"     = "duoc"
@@ -208,9 +208,9 @@ Terraform will perform the following actions:
 
   # module.servidor_backend[1].aws_instance.this will be updated in-place
   ~ resource "aws_instance" "this" {
-        id                                   = "i-0da0fcd176e137963"
-      ~ public_dns                           = "ec2-54-227-89-209.compute-1.amazonaws.com" -> (known after apply)
-      ~ public_ip                            = "54.227.89.209" -> (known after apply)
+        id                                   = "i-091bb67ebc871d14a"
+      ~ public_dns                           = "ec2-18-232-140-164.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "18.232.140.164" -> (known after apply)
         tags                                 = {
             "Asignatura"  = "AUY1103-IaC-I"
             "Empresa"     = "duoc"
@@ -322,7 +322,7 @@ Terraform will perform the following actions:
       + security_groups                      = (known after apply)
       + source_dest_check                    = true
       + spot_instance_request_id             = (known after apply)
-      + subnet_id                            = "subnet-017cdcaea79d04de8"
+      + subnet_id                            = "subnet-0bd3b756ecc9d57c6"
       + tags                                 = {
           + "Asignatura"  = "AUY1103-IaC-I"
           + "Empresa"     = "duoc"
@@ -407,7 +407,7 @@ Terraform will perform the following actions:
       + user_data_base64                     = (known after apply)
       + user_data_replace_on_change          = false
       + vpc_security_group_ids               = [
-          + "sg-0795becab2bb72b52",
+          + "sg-09648d9022d535873",
         ]
 
       + capacity_reservation_specification (known after apply)
@@ -456,7 +456,7 @@ Terraform will perform the following actions:
 
   # module.static_web_sg.aws_security_group.this will be updated in-place
   ~ resource "aws_security_group" "this" {
-        id                     = "sg-0ccb4243a4143c561"
+        id                     = "sg-0d8b5daf723d7af60"
       ~ ingress                = [
           + {
               + cidr_blocks      = [
@@ -495,7 +495,7 @@ Plan: 2 to add, 5 to change, 0 to destroy.
 Changes to Outputs:
   ~ backends_docker_ids              = [
         # (1 unchanged element hidden)
-        "i-0da0fcd176e137963",
+        "i-091bb67ebc871d14a",
       + (known after apply),
     ]
   ~ resumen_parametrizacion_ambiente = {
@@ -515,15 +515,15 @@ guarantee to take exactly these actions if you run "terraform apply" now.
 Releasing state lock. This may take a few moments...
 
 === [2] Aplicación de Mejora en Vivo ===
-data.http.mi_ip: Reading...
-random_id.snapshot_suffix: Refreshing state... [id=LP1-3g]
+random_id.snapshot_suffix: Refreshing state... [id=vMrojA]
 random_password.db_password: Refreshing state... [id=none]
+data.http.mi_ip: Reading...
 data.http.mi_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
 data.aws_availability_zones.available: Reading...
 data.aws_caller_identity.current: Reading...
-data.aws_ami.ubuntu: Reading...
 data.aws_region.current: Reading...
-module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a5289715aaef7201]
+data.aws_ami.ubuntu: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-07e03edd11277888a]
 data.aws_region.current: Read complete after 0s [id=us-east-1]
 data.aws_caller_identity.current: Read complete after 0s [id=897457304579]
 data.aws_s3_bucket.assets: Reading...
@@ -532,51 +532,51 @@ data.aws_s3_bucket.assets: Read complete after 1s [id=duoc-caro-flefil-assets-89
 aws_s3_object.platform_manifest: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
 aws_s3_object.banner_institucional: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
 data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
-module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-02f9fbf9c8ab6a24a]
-module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-05630c0f24f5bc2d6]
-module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-018975c18b83e5af1]
-module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0e1fa950c82a57009]
-module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-028bad11067011e91]
-aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27]
-module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-039cb3e8843324ef2]
-module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-00aac6e608ca18d2a]
-module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0a84544da94ddb19b]
-aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69]
-module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0ce9ad9d27de2e50f]
-module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-017cdcaea79d04de8]
-module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0144e118b28a33e6f]
-module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-0a453ee54c1e94e4d]
-module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09be8a5a0bf2a36f8]
-module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-02276e36dd2911bd5]
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-09aec26b325b26c2e]
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0dbe0183cae219401]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-079184b5e7bf49b6d]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0d17c1647d7e57838]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-088d01a778c3d6979]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-05db6e3411939ad4c]
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-070d1ab82f138f7f8]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-00cc32e0b04cd63ed]
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0d2535d446a7d973f]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0c4fff46de1950c95]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0363000d281e7cfe6]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-0aa676ba4e3011102]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-07296e825997c47a4]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0bd3b756ecc9d57c6]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-0b5757528f9a58d7f]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0431c5820833a67d7]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-093a51da445a69591]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-088a0faee50b6f2a9]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-00cc32e0b04cd63ed1080289494]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-05db6e3411939ad4c1080289494]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-001ead4cef43d2a0a]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-05fd4be94da1cb87e]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3030908039]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-1867341966]
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-4194758400]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-1761352228]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-09648d9022d535873]
+module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0d8b5daf723d7af60]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0aadab4426d96bbaa]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-093961d59db823aa9]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0ec574ae0d866da29]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-08bbd2d16df48ed70]
 aws_db_subnet_group.rds_datos[0]: Refreshing state... [id=duoc-caro-flefil-dev-rds-datos-sng]
-module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-02da83317e63ecf94]
-module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0b9c26142c5e0d74c]
-module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0940f1d389592508a]
-module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0c6ce2e22319b22b7]
-module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b3f39be121a08f8e]
-module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-06bc932cdf304923e]
-module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09be8a5a0bf2a36f81080289494]
-module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-039cb3e8843324ef21080289494]
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3703823969]
-module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-2050117020]
-module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-87338569]
-module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-687756607]
-module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-0795becab2bb72b52]
-module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0ccb4243a4143c561]
-module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-0d568da9f236af00d]
-module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0903871004f8e904c]
-module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-0da0fcd176e137963]
-module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-037e9642ea664cad0]
-aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
-aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
-aws_db_instance.mysql: Refreshing state... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI]
-aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e]
-aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901]
-aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80]
-aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80]
-aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-082dcd60a658ce16e]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-073fa9d5f0e41baba]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-091bb67ebc871d14a]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-0676eec9602dd7a59]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff]
+aws_db_instance.mysql: Refreshing state... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU]
+aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff/376be51db38c6591]
+aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/27e18bb513089374/99b958d383ac81b2]
+aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e,i-0676eec9602dd7a59,80]
+aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-091bb67ebc871d14a,80]
+aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-073fa9d5f0e41baba,80]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -590,7 +590,7 @@ Terraform will perform the following actions:
       + id               = (known after apply)
       + port             = 80
       + region           = "us-east-1"
-      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69"
+      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987"
       + target_id        = (known after apply)
     }
 
@@ -605,13 +605,13 @@ Terraform will perform the following actions:
       ~ etag                                  = "b660a5efef3a5960c8dfc9a83c448920" -> "be5384ae847518344c5b545691d6decc"
         id                                    = "duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json"
         tags                                  = {}
-      ~ version_id                            = "LuSphutFquxHHoH01ydWJdjT.hHsXlLl" -> (known after apply)
+      ~ version_id                            = "eAmaDjL6rwcGkW84EODo2CYCOCglJzdh" -> (known after apply)
         # (27 unchanged attributes hidden)
     }
 
   # module.backend_sg.aws_security_group.this will be updated in-place
   ~ resource "aws_security_group" "this" {
-        id                     = "sg-0795becab2bb72b52"
+        id                     = "sg-09648d9022d535873"
       ~ ingress                = [
           + {
               + cidr_blocks      = [
@@ -647,9 +647,9 @@ Terraform will perform the following actions:
 
   # module.servidor_backend[0].aws_instance.this will be updated in-place
   ~ resource "aws_instance" "this" {
-        id                                   = "i-0903871004f8e904c"
-      ~ public_dns                           = "ec2-34-207-167-192.compute-1.amazonaws.com" -> (known after apply)
-      ~ public_ip                            = "34.207.167.192" -> (known after apply)
+        id                                   = "i-073fa9d5f0e41baba"
+      ~ public_dns                           = "ec2-3-83-173-67.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "3.83.173.67" -> (known after apply)
         tags                                 = {
             "Asignatura"  = "AUY1103-IaC-I"
             "Empresa"     = "duoc"
@@ -724,9 +724,9 @@ Terraform will perform the following actions:
 
   # module.servidor_backend[1].aws_instance.this will be updated in-place
   ~ resource "aws_instance" "this" {
-        id                                   = "i-0da0fcd176e137963"
-      ~ public_dns                           = "ec2-54-227-89-209.compute-1.amazonaws.com" -> (known after apply)
-      ~ public_ip                            = "54.227.89.209" -> (known after apply)
+        id                                   = "i-091bb67ebc871d14a"
+      ~ public_dns                           = "ec2-18-232-140-164.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "18.232.140.164" -> (known after apply)
         tags                                 = {
             "Asignatura"  = "AUY1103-IaC-I"
             "Empresa"     = "duoc"
@@ -838,7 +838,7 @@ Terraform will perform the following actions:
       + security_groups                      = (known after apply)
       + source_dest_check                    = true
       + spot_instance_request_id             = (known after apply)
-      + subnet_id                            = "subnet-017cdcaea79d04de8"
+      + subnet_id                            = "subnet-0bd3b756ecc9d57c6"
       + tags                                 = {
           + "Asignatura"  = "AUY1103-IaC-I"
           + "Empresa"     = "duoc"
@@ -923,7 +923,7 @@ Terraform will perform the following actions:
       + user_data_base64                     = (known after apply)
       + user_data_replace_on_change          = false
       + vpc_security_group_ids               = [
-          + "sg-0795becab2bb72b52",
+          + "sg-09648d9022d535873",
         ]
 
       + capacity_reservation_specification (known after apply)
@@ -972,7 +972,7 @@ Terraform will perform the following actions:
 
   # module.static_web_sg.aws_security_group.this will be updated in-place
   ~ resource "aws_security_group" "this" {
-        id                     = "sg-0ccb4243a4143c561"
+        id                     = "sg-0d8b5daf723d7af60"
       ~ ingress                = [
           + {
               + cidr_blocks      = [
@@ -1011,7 +1011,7 @@ Plan: 2 to add, 5 to change, 0 to destroy.
 Changes to Outputs:
   ~ backends_docker_ids              = [
         # (1 unchanged element hidden)
-        "i-0da0fcd176e137963",
+        "i-091bb67ebc871d14a",
       + (known after apply),
     ]
   ~ resumen_parametrizacion_ambiente = {
@@ -1024,38 +1024,37 @@ Changes to Outputs:
         # (13 unchanged attributes hidden)
     }
 aws_s3_object.platform_manifest: Modifying... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
-module.backend_sg.aws_security_group.this: Modifying... [id=sg-0795becab2bb72b52]
-module.static_web_sg.aws_security_group.this: Modifying... [id=sg-0ccb4243a4143c561]
+module.backend_sg.aws_security_group.this: Modifying... [id=sg-09648d9022d535873]
+module.static_web_sg.aws_security_group.this: Modifying... [id=sg-0d8b5daf723d7af60]
 aws_s3_object.platform_manifest: Modifications complete after 1s [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
-module.static_web_sg.aws_security_group.this: Modifications complete after 1s [id=sg-0ccb4243a4143c561]
-module.backend_sg.aws_security_group.this: Modifications complete after 1s [id=sg-0795becab2bb72b52]
+module.backend_sg.aws_security_group.this: Modifications complete after 1s [id=sg-09648d9022d535873]
 module.servidor_backend[2].aws_instance.this: Creating...
-module.servidor_backend[0].aws_instance.this: Modifying... [id=i-0903871004f8e904c]
-module.servidor_backend[1].aws_instance.this: Modifying... [id=i-0da0fcd176e137963]
+module.servidor_backend[0].aws_instance.this: Modifying... [id=i-073fa9d5f0e41baba]
+module.servidor_backend[1].aws_instance.this: Modifying... [id=i-091bb67ebc871d14a]
+module.static_web_sg.aws_security_group.this: Modifications complete after 1s [id=sg-0d8b5daf723d7af60]
 module.servidor_backend[2].aws_instance.this: Still creating... [00m10s elapsed]
-module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m10s elapsed]
-module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-0903871004f8e904c, 00m10s elapsed]
-module.servidor_backend[2].aws_instance.this: Creation complete after 14s [id=i-039500035b7243757]
-module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m20s elapsed]
-module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-0903871004f8e904c, 00m20s elapsed]
-module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m30s elapsed]
-module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-0903871004f8e904c, 00m30s elapsed]
-module.servidor_backend[0].aws_instance.this: Modifications complete after 34s [id=i-0903871004f8e904c]
-module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m40s elapsed]
-module.servidor_backend[1].aws_instance.this: Modifications complete after 44s [id=i-0da0fcd176e137963]
+module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-073fa9d5f0e41baba, 00m10s elapsed]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-091bb67ebc871d14a, 00m10s elapsed]
+module.servidor_backend[2].aws_instance.this: Creation complete after 15s [id=i-084938ad75443b9e9]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-091bb67ebc871d14a, 00m20s elapsed]
+module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-073fa9d5f0e41baba, 00m20s elapsed]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-091bb67ebc871d14a, 00m30s elapsed]
+module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-073fa9d5f0e41baba, 00m30s elapsed]
+module.servidor_backend[0].aws_instance.this: Modifications complete after 35s [id=i-073fa9d5f0e41baba]
+module.servidor_backend[1].aws_instance.this: Modifications complete after 36s [id=i-091bb67ebc871d14a]
 aws_lb_target_group_attachment.backend_attachment[2]: Creating...
-aws_lb_target_group_attachment.backend_attachment[2]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-039500035b7243757,80]
+aws_lb_target_group_attachment.backend_attachment[2]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-084938ad75443b9e9,80]
 
 Apply complete! Resources: 2 added, 5 changed, 0 destroyed.
 
 Outputs:
 
-alb_backends_api_url = "http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com"
-alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com"
+alb_backends_api_url = "http://duoc-caro-flefil-dev-api-1802301797.us-east-1.elb.amazonaws.com"
+alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-2139265999.us-east-1.elb.amazonaws.com"
 backends_docker_ids = [
-  "i-0903871004f8e904c",
-  "i-0da0fcd176e137963",
-  "i-039500035b7243757",
+  "i-073fa9d5f0e41baba",
+  "i-091bb67ebc871d14a",
+  "i-084938ad75443b9e9",
 ]
 cuenta_aws_y_region = {
   "account_id" = "897457304579"
@@ -1123,13 +1122,13 @@ s3_assets_bucket = {
   "manifest_key" = "manifests/dev-platform.json"
 }
 security_groups_ids = {
-  "alb_api" = "sg-0dbe0183cae219401"
-  "alb_web" = "sg-09aec26b325b26c2e"
-  "backend" = "sg-0795becab2bb72b52"
-  "rds" = "sg-0d568da9f236af00d"
-  "static_web" = "sg-0ccb4243a4143c561"
+  "alb_api" = "sg-0d2535d446a7d973f"
+  "alb_web" = "sg-070d1ab82f138f7f8"
+  "backend" = "sg-09648d9022d535873"
+  "rds" = "sg-082dcd60a658ce16e"
+  "static_web" = "sg-0d8b5daf723d7af60"
 }
-servidor_estatico_id = "i-037e9642ea664cad0"
+servidor_estatico_id = "i-0676eec9602dd7a59"
 subredes_datos_estado = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng"
 
 === [3] Output actualizado (resumen_parametrizacion_ambiente) ===
@@ -1173,29 +1172,29 @@ subredes_datos_estado = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.
 }
 
 === [4] Verificación Round-Robin con 3 Nodos Backend Docker ===
-Petición #1 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #2 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #3 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #4 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #5 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #1 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #2 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #3 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #4 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #5 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 Petición #6 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #7 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #8 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #7 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #8 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 Petición #9 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 
 === [5] Dry-run de Parametrización de Región Alternativa (us-west-2) en staging ===
-      ~ zonas_disponibilidad    = [
-          ~ "us-east-1a" -> "us-west-2a",
-          ~ "us-east-1b" -> "us-west-2b",
-        ]
-        # (5 unchanged attributes hidden)
-    }
   ~ security_groups_ids              = {
-      ~ alb_api    = "sg-0dbe0183cae219401" -> (known after apply)
-      ~ alb_web    = "sg-09aec26b325b26c2e" -> (known after apply)
-      ~ backend    = "sg-0795becab2bb72b52" -> (known after apply)
-      ~ rds        = "sg-0d568da9f236af00d" -> (known after apply)
-      ~ static_web = "sg-0ccb4243a4143c561" -> (known after apply)
+      ~ alb_api    = "sg-0d2535d446a7d973f" -> (known after apply)
+      ~ alb_web    = "sg-070d1ab82f138f7f8" -> (known after apply)
+      ~ backend    = "sg-09648d9022d535873" -> (known after apply)
+      ~ rds        = "sg-082dcd60a658ce16e" -> (known after apply)
+      ~ static_web = "sg-0d8b5daf723d7af60" -> (known after apply)
     }
+  ~ servidor_estatico_id             = "i-0676eec9602dd7a59" -> (known after apply)
   ~ subredes_datos_estado            = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng" -> "Subredes de datos HABILITADAS (10.55.21.0/24, 10.55.22.0/24) en Subnet Group: duoc-caro-flefil-staging-rds-datos-sng"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
 Releasing state lock. This may take a few moments...

@@ -1,52 +1,13 @@
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Creating...
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Creating...
-aws_s3_object.banner_institucional: Creating...
-aws_s3_object.platform_manifest: Creating...
-aws_s3_object.platform_manifest: Creation complete after 1s [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
-aws_s3_object.banner_institucional: Creation complete after 1s [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Creation complete after 3s [id=sg-0dbe0183cae219401]
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Creation complete after 3s [id=sg-09aec26b325b26c2e]
-module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Creating...
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Creating...
-module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creating...
-module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creating...
-module.static_web_sg.aws_security_group.this: Modifying... [id=sg-0ccb4243a4143c561]
-module.backend_sg.aws_security_group.this: Modifying... [id=sg-0795becab2bb72b52]
-module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Creation complete after 2s [id=sgrule-2050117020]
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Creation complete after 2s [id=sgrule-3703823969]
-module.backend_sg.aws_security_group.this: Modifications complete after 2s [id=sg-0795becab2bb72b52]
-module.static_web_sg.aws_security_group.this: Modifications complete after 2s [id=sg-0ccb4243a4143c561]
-module.servidor_estatico.aws_instance.this: Creating...
-module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creation complete after 2s [id=sgrule-687756607]
-module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creation complete after 2s [id=sgrule-87338569]
-aws_lb.this["api"]: Modifying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
-aws_lb.this["web"]: Modifying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
-module.servidor_estatico.aws_instance.this: Still creating... [00m10s elapsed]
-aws_lb.this["web"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m10s elapsed]
-aws_lb.this["api"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m10s elapsed]
-module.servidor_estatico.aws_instance.this: Creation complete after 14s [id=i-037e9642ea664cad0]
-aws_lb_target_group_attachment.static_attachment: Creating...
-aws_lb_target_group_attachment.static_attachment: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
-aws_lb.this["api"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m20s elapsed]
-aws_lb.this["web"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m20s elapsed]
-aws_lb.this["web"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m30s elapsed]
-aws_lb.this["api"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m30s elapsed]
-aws_lb.this["api"]: Modifications complete after 32s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
-aws_lb.this["web"]: Modifications complete after 33s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
-module.alb_sg["web"].aws_security_group.this[0]: Destroying... [id=sg-00f36b5a83e3ab171]
-module.alb_sg["api"].aws_security_group.this[0]: Destroying... [id=sg-09e877a6a3a24aa5a]
-module.alb_sg["web"].aws_security_group.this[0]: Destruction complete after 1s
-module.alb_sg["api"].aws_security_group.this[0]: Destruction complete after 1s
 
-Apply complete! Resources: 10 added, 4 changed, 2 destroyed.
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
 
 Outputs:
 
-alb_backends_api_url = "http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com"
-alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com"
+alb_backends_api_url = "http://duoc-caro-flefil-dev-api-1802301797.us-east-1.elb.amazonaws.com"
+alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-2139265999.us-east-1.elb.amazonaws.com"
 backends_docker_ids = [
-  "i-0903871004f8e904c",
-  "i-0da0fcd176e137963",
+  "i-073fa9d5f0e41baba",
+  "i-091bb67ebc871d14a",
 ]
 cuenta_aws_y_region = {
   "account_id" = "897457304579"
@@ -113,11 +74,11 @@ s3_assets_bucket = {
   "manifest_key" = "manifests/dev-platform.json"
 }
 security_groups_ids = {
-  "alb_api" = "sg-0dbe0183cae219401"
-  "alb_web" = "sg-09aec26b325b26c2e"
-  "backend" = "sg-0795becab2bb72b52"
-  "rds" = "sg-0d568da9f236af00d"
-  "static_web" = "sg-0ccb4243a4143c561"
+  "alb_api" = "sg-0d2535d446a7d973f"
+  "alb_web" = "sg-070d1ab82f138f7f8"
+  "backend" = "sg-09648d9022d535873"
+  "rds" = "sg-082dcd60a658ce16e"
+  "static_web" = "sg-0d8b5daf723d7af60"
 }
-servidor_estatico_id = "i-037e9642ea664cad0"
+servidor_estatico_id = "i-0676eec9602dd7a59"
 subredes_datos_estado = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng"

@@ -1,67 +1,67 @@
-random_id.snapshot_suffix: Refreshing state... [id=LP1-3g]
-random_password.db_password: Refreshing state... [id=none]
 data.http.mi_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=vMrojA]
+random_password.db_password: Refreshing state... [id=none]
 data.http.mi_ip: Read complete after 0s [id=https://checkip.amazonaws.com]
 data.aws_availability_zones.available: Reading...
-data.aws_caller_identity.current: Reading...
 data.aws_region.current: Reading...
 data.aws_ami.ubuntu: Reading...
-module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a5289715aaef7201]
+data.aws_caller_identity.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-07e03edd11277888a]
 data.aws_region.current: Read complete after 0s [id=us-east-1]
 data.aws_caller_identity.current: Read complete after 0s [id=897457304579]
 data.aws_s3_bucket.assets: Reading...
 data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
-data.aws_s3_bucket.assets: Read complete after 0s [id=duoc-caro-flefil-assets-897457304579]
-aws_s3_object.platform_manifest: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+data.aws_s3_bucket.assets: Read complete after 1s [id=duoc-caro-flefil-assets-897457304579]
 aws_s3_object.banner_institucional: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
-data.aws_ami.ubuntu: Read complete after 0s [id=ami-0a084a1652a5603a3]
-module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0e1fa950c82a57009]
-module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0ce9ad9d27de2e50f]
-aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69]
-module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-028bad11067011e91]
-module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-02f9fbf9c8ab6a24a]
-module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-017cdcaea79d04de8]
-module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-05630c0f24f5bc2d6]
-aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27]
-module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09be8a5a0bf2a36f8]
-module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-00aac6e608ca18d2a]
-module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0144e118b28a33e6f]
-module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-0a453ee54c1e94e4d]
-module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-02276e36dd2911bd5]
-module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-018975c18b83e5af1]
-module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0a84544da94ddb19b]
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-09aec26b325b26c2e]
-module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-039cb3e8843324ef2]
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0dbe0183cae219401]
-module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09be8a5a0bf2a36f81080289494]
+aws_s3_object.platform_manifest: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-079184b5e7bf49b6d]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-088a0faee50b6f2a9]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0431c5820833a67d7]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0d17c1647d7e57838]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0bd3b756ecc9d57c6]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0c4fff46de1950c95]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-05db6e3411939ad4c]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-088d01a778c3d6979]
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-070d1ab82f138f7f8]
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0d2535d446a7d973f]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-00cc32e0b04cd63ed]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-0aa676ba4e3011102]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-07296e825997c47a4]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-0b5757528f9a58d7f]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0363000d281e7cfe6]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-093a51da445a69591]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-001ead4cef43d2a0a]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-05fd4be94da1cb87e]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-1867341966]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3030908039]
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-4194758400]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-1761352228]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-05db6e3411939ad4c1080289494]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-00cc32e0b04cd63ed1080289494]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-09648d9022d535873]
+module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0d8b5daf723d7af60]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0aadab4426d96bbaa]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-093961d59db823aa9]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0ec574ae0d866da29]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-08bbd2d16df48ed70]
 aws_db_subnet_group.rds_datos[0]: Refreshing state... [id=duoc-caro-flefil-dev-rds-datos-sng]
-module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b3f39be121a08f8e]
-module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-06bc932cdf304923e]
-module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0940f1d389592508a]
-module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0c6ce2e22319b22b7]
-module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-039cb3e8843324ef21080289494]
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3703823969]
-module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-2050117020]
-module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-687756607]
-module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-87338569]
-module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-02da83317e63ecf94]
-module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0b9c26142c5e0d74c]
-module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-0795becab2bb72b52]
-module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0ccb4243a4143c561]
-module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-0d568da9f236af00d]
-module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0903871004f8e904c]
-module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-0da0fcd176e137963]
-module.servidor_backend[2].aws_instance.this: Refreshing state... [id=i-039500035b7243757]
-module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-037e9642ea664cad0]
-aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
-aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
-aws_db_instance.mysql: Refreshing state... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI]
-aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901]
-aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e]
-aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
-aws_lb_target_group_attachment.backend_attachment[2]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-039500035b7243757,80]
-aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80]
-aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-082dcd60a658ce16e]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-091bb67ebc871d14a]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-073fa9d5f0e41baba]
+module.servidor_backend[2].aws_instance.this: Refreshing state... [id=i-084938ad75443b9e9]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-0676eec9602dd7a59]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374]
+aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff/376be51db38c6591]
+aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/27e18bb513089374/99b958d383ac81b2]
+aws_db_instance.mysql: Refreshing state... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU]
+aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e,i-0676eec9602dd7a59,80]
+aws_lb_target_group_attachment.backend_attachment[2]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-084938ad75443b9e9,80]
+aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-091bb67ebc871d14a,80]
+aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-073fa9d5f0e41baba,80]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -76,10 +76,10 @@ Terraform will perform the following actions:
       - apply_immediately                     = false -> null
       - arn                                   = "arn:aws:rds:us-east-1:897457304579:db:duoc-caro-flefil-dev-mysql" -> null
       - auto_minor_version_upgrade            = true -> null
-      - availability_zone                     = "us-east-1a" -> null
+      - availability_zone                     = "us-east-1b" -> null
       - backup_retention_period               = 1 -> null
       - backup_target                         = "region" -> null
-      - backup_window                         = "08:16-08:46" -> null
+      - backup_window                         = "08:11-08:41" -> null
       - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
       - copy_tags_to_snapshot                 = false -> null
       - customer_owned_ip_enabled             = false -> null
@@ -98,14 +98,14 @@ Terraform will perform the following actions:
       - engine_version_actual                 = "8.0.46-rds.20260908" -> null
       - hosted_zone_id                        = "Z2R2ITUGPM61AM" -> null
       - iam_database_authentication_enabled   = false -> null
-      - id                                    = "db-KWVL364LNAHQSLCKKAJ7GRPPFI" -> null
+      - id                                    = "db-MS3B4WYBS3LTPX7HOIZ2PX2JHU" -> null
       - identifier                            = "duoc-caro-flefil-dev-mysql" -> null
       - instance_class                        = "db.t3.micro" -> null
       - iops                                  = 0 -> null
-      - latest_restorable_time                = "2026-12-12T19:49:34Z" -> null
+      - latest_restorable_time                = "2026-12-12T22:41:53Z" -> null
       - license_model                         = "general-public-license" -> null
       - listener_endpoint                     = [] -> null
-      - maintenance_window                    = "sun:03:44-sun:04:14" -> null
+      - maintenance_window                    = "sat:07:34-sat:08:04" -> null
       - master_user_secret                    = [] -> null
       - max_allocated_storage                 = 0 -> null
       - monitoring_interval                   = 0 -> null
@@ -122,7 +122,7 @@ Terraform will perform the following actions:
       - publicly_accessible                   = true -> null
       - region                                = "us-east-1" -> null
       - replicas                              = [] -> null
-      - resource_id                           = "db-KWVL364LNAHQSLCKKAJ7GRPPFI" -> null
+      - resource_id                           = "db-MS3B4WYBS3LTPX7HOIZ2PX2JHU" -> null
       - skip_final_snapshot                   = true -> null
       - status                                = "available" -> null
       - storage_encrypted                     = false -> null
@@ -155,7 +155,7 @@ Terraform will perform the following actions:
       - upgrade_rollout_order                 = "second" -> null
       - username                              = (sensitive value) -> null
       - vpc_security_group_ids                = [
-          - "sg-0d568da9f236af00d",
+          - "sg-082dcd60a658ce16e",
         ] -> null
         # (15 unchanged attributes hidden)
     }
@@ -168,8 +168,8 @@ Terraform will perform the following actions:
       - name                    = "duoc-caro-flefil-dev-rds-datos-sng" -> null
       - region                  = "us-east-1" -> null
       - subnet_ids              = [
-          - "subnet-00aac6e608ca18d2a",
-          - "subnet-05630c0f24f5bc2d6",
+          - "subnet-093a51da445a69591",
+          - "subnet-0b5757528f9a58d7f",
         ] -> null
       - supported_network_types = [
           - "IPV4",
@@ -198,17 +198,17 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                  = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                  = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
     }
 
   # aws_lb.this["api"] will be destroyed
   - resource "aws_lb" "this" {
-      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442" -> null
-      - arn_suffix                                                   = "app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442" -> null
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374" -> null
+      - arn_suffix                                                   = "app/duoc-caro-flefil-dev-api/27e18bb513089374" -> null
       - client_keep_alive                                            = 3600 -> null
       - desync_mitigation_mode                                       = "defensive" -> null
-      - dns_name                                                     = "duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com" -> null
+      - dns_name                                                     = "duoc-caro-flefil-dev-api-1802301797.us-east-1.elb.amazonaws.com" -> null
       - drop_invalid_header_fields                                   = false -> null
       - enable_cross_zone_load_balancing                             = true -> null
       - enable_deletion_protection                                   = false -> null
@@ -218,7 +218,7 @@ Terraform will perform the following actions:
       - enable_waf_fail_open                                         = false -> null
       - enable_xff_client_port                                       = false -> null
       - enable_zonal_shift                                           = false -> null
-      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442" -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374" -> null
       - idle_timeout                                                 = 60 -> null
       - internal                                                     = false -> null
       - ip_address_type                                              = "ipv4" -> null
@@ -227,11 +227,11 @@ Terraform will perform the following actions:
       - preserve_host_header                                         = false -> null
       - region                                                       = "us-east-1" -> null
       - security_groups                                              = [
-          - "sg-0dbe0183cae219401",
+          - "sg-0d2535d446a7d973f",
         ] -> null
       - subnets                                                      = [
-          - "subnet-017cdcaea79d04de8",
-          - "subnet-0ce9ad9d27de2e50f",
+          - "subnet-0bd3b756ecc9d57c6",
+          - "subnet-0c4fff46de1950c95",
         ] -> null
       - tags                                                         = {
           - "Asignatura"  = "AUY1103-IaC-I"
@@ -259,7 +259,7 @@ Terraform will perform the following actions:
           - "Role"        = "api"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                                       = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                                       = "vpc-07e03edd11277888a" -> null
       - xff_header_processing_mode                                   = "append" -> null
       - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
         # (3 unchanged attributes hidden)
@@ -280,22 +280,22 @@ Terraform will perform the following actions:
         }
 
       - subnet_mapping {
-          - subnet_id            = "subnet-017cdcaea79d04de8" -> null
+          - subnet_id            = "subnet-0bd3b756ecc9d57c6" -> null
             # (4 unchanged attributes hidden)
         }
       - subnet_mapping {
-          - subnet_id            = "subnet-0ce9ad9d27de2e50f" -> null
+          - subnet_id            = "subnet-0c4fff46de1950c95" -> null
             # (4 unchanged attributes hidden)
         }
     }
 
   # aws_lb.this["web"] will be destroyed
   - resource "aws_lb" "this" {
-      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836" -> null
-      - arn_suffix                                                   = "app/duoc-caro-flefil-dev-web/d13cb4d33357d836" -> null
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff" -> null
+      - arn_suffix                                                   = "app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff" -> null
       - client_keep_alive                                            = 3600 -> null
       - desync_mitigation_mode                                       = "defensive" -> null
-      - dns_name                                                     = "duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com" -> null
+      - dns_name                                                     = "duoc-caro-flefil-dev-web-2139265999.us-east-1.elb.amazonaws.com" -> null
       - drop_invalid_header_fields                                   = false -> null
       - enable_cross_zone_load_balancing                             = true -> null
       - enable_deletion_protection                                   = false -> null
@@ -305,7 +305,7 @@ Terraform will perform the following actions:
       - enable_waf_fail_open                                         = false -> null
       - enable_xff_client_port                                       = false -> null
       - enable_zonal_shift                                           = false -> null
-      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836" -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff" -> null
       - idle_timeout                                                 = 60 -> null
       - internal                                                     = false -> null
       - ip_address_type                                              = "ipv4" -> null
@@ -314,11 +314,11 @@ Terraform will perform the following actions:
       - preserve_host_header                                         = false -> null
       - region                                                       = "us-east-1" -> null
       - security_groups                                              = [
-          - "sg-09aec26b325b26c2e",
+          - "sg-070d1ab82f138f7f8",
         ] -> null
       - subnets                                                      = [
-          - "subnet-017cdcaea79d04de8",
-          - "subnet-0ce9ad9d27de2e50f",
+          - "subnet-0bd3b756ecc9d57c6",
+          - "subnet-0c4fff46de1950c95",
         ] -> null
       - tags                                                         = {
           - "Asignatura"  = "AUY1103-IaC-I"
@@ -346,7 +346,7 @@ Terraform will perform the following actions:
           - "Role"        = "web"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                                       = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                                       = "vpc-07e03edd11277888a" -> null
       - xff_header_processing_mode                                   = "append" -> null
       - zone_id                                                      = "Z35SXDOTRQ7X7K" -> null
         # (3 unchanged attributes hidden)
@@ -367,20 +367,20 @@ Terraform will perform the following actions:
         }
 
       - subnet_mapping {
-          - subnet_id            = "subnet-017cdcaea79d04de8" -> null
+          - subnet_id            = "subnet-0bd3b756ecc9d57c6" -> null
             # (4 unchanged attributes hidden)
         }
       - subnet_mapping {
-          - subnet_id            = "subnet-0ce9ad9d27de2e50f" -> null
+          - subnet_id            = "subnet-0c4fff46de1950c95" -> null
             # (4 unchanged attributes hidden)
         }
     }
 
   # aws_lb_listener.http["api"] will be destroyed
   - resource "aws_lb_listener" "http" {
-      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901" -> null
-      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901" -> null
-      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442" -> null
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/27e18bb513089374/99b958d383ac81b2" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/27e18bb513089374/99b958d383ac81b2" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374" -> null
       - port                                                                = 80 -> null
       - protocol                                                            = "HTTP" -> null
       - region                                                              = "us-east-1" -> null
@@ -401,16 +401,16 @@ Terraform will perform the following actions:
 
       - default_action {
           - order            = 1 -> null
-          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
           - type             = "forward" -> null
         }
     }
 
   # aws_lb_listener.http["web"] will be destroyed
   - resource "aws_lb_listener" "http" {
-      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e" -> null
-      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e" -> null
-      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836" -> null
+      - arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff/376be51db38c6591" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff/376be51db38c6591" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff" -> null
       - port                                                                = 80 -> null
       - protocol                                                            = "HTTP" -> null
       - region                                                              = "us-east-1" -> null
@@ -431,21 +431,21 @@ Terraform will perform the following actions:
 
       - default_action {
           - order            = 1 -> null
-          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27" -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e" -> null
           - type             = "forward" -> null
         }
     }
 
   # aws_lb_target_group.this["api"] will be destroyed
   - resource "aws_lb_target_group" "this" {
-      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
-      - arn_suffix                         = "targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
+      - arn_suffix                         = "targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
       - deregistration_delay               = "300" -> null
-      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
       - ip_address_type                    = "ipv4" -> null
       - lambda_multi_value_headers_enabled = false -> null
       - load_balancer_arns                 = [
-          - "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442",
+          - "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374",
         ] -> null
       - load_balancing_algorithm_type      = "round_robin" -> null
       - load_balancing_anomaly_mitigation  = "off" -> null
@@ -485,7 +485,7 @@ Terraform will perform the following actions:
         } -> null
       - target_control_port                = 0 -> null
       - target_type                        = "instance" -> null
-      - vpc_id                             = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                             = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
 
       - health_check {
@@ -525,14 +525,14 @@ Terraform will perform the following actions:
 
   # aws_lb_target_group.this["web"] will be destroyed
   - resource "aws_lb_target_group" "this" {
-      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27" -> null
-      - arn_suffix                         = "targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27" -> null
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e" -> null
+      - arn_suffix                         = "targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e" -> null
       - deregistration_delay               = "300" -> null
-      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e" -> null
       - ip_address_type                    = "ipv4" -> null
       - lambda_multi_value_headers_enabled = false -> null
       - load_balancer_arns                 = [
-          - "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836",
+          - "arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff",
         ] -> null
       - load_balancing_algorithm_type      = "round_robin" -> null
       - load_balancing_anomaly_mitigation  = "off" -> null
@@ -572,7 +572,7 @@ Terraform will perform the following actions:
         } -> null
       - target_control_port                = 0 -> null
       - target_type                        = "instance" -> null
-      - vpc_id                             = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                             = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
 
       - health_check {
@@ -612,38 +612,38 @@ Terraform will perform the following actions:
 
   # aws_lb_target_group_attachment.backend_attachment[0] will be destroyed
   - resource "aws_lb_target_group_attachment" "backend_attachment" {
-      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80" -> null
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-073fa9d5f0e41baba,80" -> null
       - port             = 80 -> null
       - region           = "us-east-1" -> null
-      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
-      - target_id        = "i-0903871004f8e904c" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
+      - target_id        = "i-073fa9d5f0e41baba" -> null
     }
 
   # aws_lb_target_group_attachment.backend_attachment[1] will be destroyed
   - resource "aws_lb_target_group_attachment" "backend_attachment" {
-      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80" -> null
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-091bb67ebc871d14a,80" -> null
       - port             = 80 -> null
       - region           = "us-east-1" -> null
-      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
-      - target_id        = "i-0da0fcd176e137963" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
+      - target_id        = "i-091bb67ebc871d14a" -> null
     }
 
   # aws_lb_target_group_attachment.backend_attachment[2] will be destroyed
   - resource "aws_lb_target_group_attachment" "backend_attachment" {
-      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-039500035b7243757,80" -> null
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-084938ad75443b9e9,80" -> null
       - port             = 80 -> null
       - region           = "us-east-1" -> null
-      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69" -> null
-      - target_id        = "i-039500035b7243757" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987" -> null
+      - target_id        = "i-084938ad75443b9e9" -> null
     }
 
   # aws_lb_target_group_attachment.static_attachment will be destroyed
   - resource "aws_lb_target_group_attachment" "static_attachment" {
-      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80" -> null
+      - id               = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e,i-0676eec9602dd7a59,80" -> null
       - port             = 80 -> null
       - region           = "us-east-1" -> null
-      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27" -> null
-      - target_id        = "i-037e9642ea664cad0" -> null
+      - target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e" -> null
+      - target_id        = "i-0676eec9602dd7a59" -> null
     }
 
   # aws_s3_object.banner_institucional will be destroyed
@@ -675,7 +675,7 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - version_id                            = "thILXddFEW2KL5nTJ6LprbUuQlrlNlFp" -> null
+      - version_id                            = "MEDSxCOoigG.0TNCTzzFbGG7QWvN7crW" -> null
         # (14 unchanged attributes hidden)
     }
 
@@ -726,18 +726,18 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - version_id                            = "iqQjWELfwQITOP9eGdvxERCPy3n8RM7v" -> null
+      - version_id                            = "GBxnI9jhjeAjwQKdvyqK8VKb.17nV4lX" -> null
         # (14 unchanged attributes hidden)
     }
 
   # random_id.snapshot_suffix will be destroyed
   - resource "random_id" "snapshot_suffix" {
-      - b64_std     = "LP1+3g==" -> null
-      - b64_url     = "LP1-3g" -> null
+      - b64_std     = "vMrojA==" -> null
+      - b64_url     = "vMrojA" -> null
       - byte_length = 4 -> null
-      - dec         = "754810590" -> null
-      - hex         = "2cfd7ede" -> null
-      - id          = "LP1-3g" -> null
+      - dec         = "3167414412" -> null
+      - hex         = "bccae88c" -> null
+      - id          = "vMrojA" -> null
     }
 
   # random_password.db_password will be destroyed
@@ -760,7 +760,7 @@ Terraform will perform the following actions:
 
   # module.alb_sg["api"].aws_security_group.this_name_prefix[0] will be destroyed
   - resource "aws_security_group" "this_name_prefix" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0dbe0183cae219401" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0d2535d446a7d973f" -> null
       - description            = "Security Group oficial del Registry para Balanceador publico para los Backends Docker API" -> null
       - egress                 = [
           - {
@@ -779,7 +779,7 @@ Terraform will perform the following actions:
               - to_port          = 0
             },
         ] -> null
-      - id                     = "sg-0dbe0183cae219401" -> null
+      - id                     = "sg-0d2535d446a7d973f" -> null
       - ingress                = [
           - {
               - cidr_blocks      = [
@@ -795,7 +795,7 @@ Terraform will perform the following actions:
               - to_port          = 80
             },
         ] -> null
-      - name                   = "duoc-caro-flefil-dev-api-alb-sg-369fa0a1c92a3b0941260fa71f" -> null
+      - name                   = "duoc-caro-flefil-dev-api-alb-sg-a37365a42723f5b7e5e952315f" -> null
       - name_prefix            = "duoc-caro-flefil-dev-api-alb-sg-" -> null
       - owner_id               = "897457304579" -> null
       - region                 = "us-east-1" -> null
@@ -826,7 +826,7 @@ Terraform will perform the following actions:
           - "Role"        = "ALB-SG-API"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
 
       - timeouts {
           - create = "10m" -> null
@@ -841,14 +841,14 @@ Terraform will perform the following actions:
         ] -> null
       - description            = "All protocols" -> null
       - from_port              = 0 -> null
-      - id                     = "sgrule-2050117020" -> null
+      - id                     = "sgrule-3030908039" -> null
       - ipv6_cidr_blocks       = [
           - "::/0",
         ] -> null
       - prefix_list_ids        = [] -> null
       - protocol               = "-1" -> null
       - region                 = "us-east-1" -> null
-      - security_group_id      = "sg-0dbe0183cae219401" -> null
+      - security_group_id      = "sg-0d2535d446a7d973f" -> null
       - self                   = false -> null
       - to_port                = 0 -> null
       - type                   = "egress" -> null
@@ -862,11 +862,11 @@ Terraform will perform the following actions:
         ] -> null
       - description            = "Acceso publico TCP puerto 80 hacia ALB" -> null
       - from_port              = 80 -> null
-      - id                     = "sgrule-87338569" -> null
+      - id                     = "sgrule-1761352228" -> null
       - protocol               = "tcp" -> null
       - region                 = "us-east-1" -> null
-      - security_group_id      = "sg-0dbe0183cae219401" -> null
-      - security_group_rule_id = "sgr-09fd888beae58ac68" -> null
+      - security_group_id      = "sg-0d2535d446a7d973f" -> null
+      - security_group_rule_id = "sgr-09e734b7e2dab7818" -> null
       - self                   = false -> null
       - to_port                = 80 -> null
       - type                   = "ingress" -> null
@@ -874,7 +874,7 @@ Terraform will perform the following actions:
 
   # module.alb_sg["web"].aws_security_group.this_name_prefix[0] will be destroyed
   - resource "aws_security_group" "this_name_prefix" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-09aec26b325b26c2e" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-070d1ab82f138f7f8" -> null
       - description            = "Security Group oficial del Registry para Balanceador publico para el Sitio Web Estatico" -> null
       - egress                 = [
           - {
@@ -893,7 +893,7 @@ Terraform will perform the following actions:
               - to_port          = 0
             },
         ] -> null
-      - id                     = "sg-09aec26b325b26c2e" -> null
+      - id                     = "sg-070d1ab82f138f7f8" -> null
       - ingress                = [
           - {
               - cidr_blocks      = [
@@ -909,7 +909,7 @@ Terraform will perform the following actions:
               - to_port          = 80
             },
         ] -> null
-      - name                   = "duoc-caro-flefil-dev-web-alb-sg-38f6e7b1d7726203df753b64b4" -> null
+      - name                   = "duoc-caro-flefil-dev-web-alb-sg-7c93550b4055ecf12261c1c079" -> null
       - name_prefix            = "duoc-caro-flefil-dev-web-alb-sg-" -> null
       - owner_id               = "897457304579" -> null
       - region                 = "us-east-1" -> null
@@ -940,7 +940,7 @@ Terraform will perform the following actions:
           - "Role"        = "ALB-SG-WEB"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
 
       - timeouts {
           - create = "10m" -> null
@@ -955,14 +955,14 @@ Terraform will perform the following actions:
         ] -> null
       - description            = "All protocols" -> null
       - from_port              = 0 -> null
-      - id                     = "sgrule-3703823969" -> null
+      - id                     = "sgrule-1867341966" -> null
       - ipv6_cidr_blocks       = [
           - "::/0",
         ] -> null
       - prefix_list_ids        = [] -> null
       - protocol               = "-1" -> null
       - region                 = "us-east-1" -> null
-      - security_group_id      = "sg-09aec26b325b26c2e" -> null
+      - security_group_id      = "sg-070d1ab82f138f7f8" -> null
       - self                   = false -> null
       - to_port                = 0 -> null
       - type                   = "egress" -> null
@@ -976,11 +976,11 @@ Terraform will perform the following actions:
         ] -> null
       - description            = "Acceso publico TCP puerto 80 hacia ALB" -> null
       - from_port              = 80 -> null
-      - id                     = "sgrule-687756607" -> null
+      - id                     = "sgrule-4194758400" -> null
       - protocol               = "tcp" -> null
       - region                 = "us-east-1" -> null
-      - security_group_id      = "sg-09aec26b325b26c2e" -> null
-      - security_group_rule_id = "sgr-038c510f2413a404f" -> null
+      - security_group_id      = "sg-070d1ab82f138f7f8" -> null
+      - security_group_rule_id = "sgr-072d323467a6db256" -> null
       - self                   = false -> null
       - to_port                = 80 -> null
       - type                   = "ingress" -> null
@@ -988,7 +988,7 @@ Terraform will perform the following actions:
 
   # module.backend_sg.aws_security_group.this will be destroyed
   - resource "aws_security_group" "this" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0795becab2bb72b52" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-09648d9022d535873" -> null
       - description            = "SG para backends Docker: HTTP desde ALB API y politicas filtradas por ambiente" -> null
       - egress                 = [
           - {
@@ -1005,7 +1005,7 @@ Terraform will perform the following actions:
               - to_port          = 0
             },
         ] -> null
-      - id                     = "sg-0795becab2bb72b52" -> null
+      - id                     = "sg-09648d9022d535873" -> null
       - ingress                = [
           - {
               - cidr_blocks      = [
@@ -1054,7 +1054,7 @@ Terraform will perform the following actions:
               - prefix_list_ids  = []
               - protocol         = "tcp"
               - security_groups  = [
-                  - "sg-0dbe0183cae219401",
+                  - "sg-0d2535d446a7d973f",
                 ]
               - self             = false
               - to_port          = 80
@@ -1090,13 +1090,13 @@ Terraform will perform the following actions:
           - "Role"        = "API-EC2-SG"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.rds_sg.aws_security_group.this will be destroyed
   - resource "aws_security_group" "this" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0d568da9f236af00d" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-082dcd60a658ce16e" -> null
       - description            = "SG para RDS MySQL 3306: trafico desde backends Docker y operador en dev" -> null
       - egress                 = [
           - {
@@ -1113,7 +1113,7 @@ Terraform will perform the following actions:
               - to_port          = 0
             },
         ] -> null
-      - id                     = "sg-0d568da9f236af00d" -> null
+      - id                     = "sg-082dcd60a658ce16e" -> null
       - ingress                = [
           - {
               - cidr_blocks      = [
@@ -1136,7 +1136,7 @@ Terraform will perform the following actions:
               - prefix_list_ids  = []
               - protocol         = "tcp"
               - security_groups  = [
-                  - "sg-0795becab2bb72b52",
+                  - "sg-09648d9022d535873",
                 ]
               - self             = false
               - to_port          = 3306
@@ -1172,14 +1172,14 @@ Terraform will perform the following actions:
           - "Role"        = "RDS-SG"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.servidor_backend[0].aws_instance.this will be destroyed
   - resource "aws_instance" "this" {
       - ami                                  = "ami-0a084a1652a5603a3" -> null
-      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-0903871004f8e904c" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-073fa9d5f0e41baba" -> null
       - associate_public_ip_address          = true -> null
       - availability_zone                    = "us-east-1a" -> null
       - disable_api_stop                     = false -> null
@@ -1189,7 +1189,7 @@ Terraform will perform the following actions:
       - get_password_data                    = false -> null
       - hibernation                          = false -> null
       - iam_instance_profile                 = "LabInstanceProfile" -> null
-      - id                                   = "i-0903871004f8e904c" -> null
+      - id                                   = "i-073fa9d5f0e41baba" -> null
       - instance_initiated_shutdown_behavior = "stop" -> null
       - instance_state                       = "running" -> null
       - instance_type                        = "t3.micro" -> null
@@ -1197,16 +1197,16 @@ Terraform will perform the following actions:
       - ipv6_addresses                       = [] -> null
       - monitoring                           = false -> null
       - placement_partition_number           = 0 -> null
-      - primary_network_interface_id         = "eni-06d52b946548031a6" -> null
-      - private_dns                          = "ip-10-40-1-180.ec2.internal" -> null
-      - private_ip                           = "10.40.1.180" -> null
-      - public_dns                           = "ec2-52-87-206-34.compute-1.amazonaws.com" -> null
-      - public_ip                            = "52.87.206.34" -> null
+      - primary_network_interface_id         = "eni-008eff21f907376f5" -> null
+      - private_dns                          = "ip-10-40-1-66.ec2.internal" -> null
+      - private_ip                           = "10.40.1.66" -> null
+      - public_dns                           = "ec2-18-212-6-45.compute-1.amazonaws.com" -> null
+      - public_ip                            = "18.212.6.45" -> null
       - region                               = "us-east-1" -> null
       - secondary_private_ips                = [] -> null
       - security_groups                      = [] -> null
       - source_dest_check                    = true -> null
-      - subnet_id                            = "subnet-017cdcaea79d04de8" -> null
+      - subnet_id                            = "subnet-0bd3b756ecc9d57c6" -> null
       - tags                                 = {
           - "Asignatura"  = "AUY1103-IaC-I"
           - "Empresa"     = "duoc"
@@ -1290,7 +1290,7 @@ Terraform will perform the following actions:
         EOT -> null
       - user_data_replace_on_change          = false -> null
       - vpc_security_group_ids               = [
-          - "sg-0795becab2bb72b52",
+          - "sg-09648d9022d535873",
         ] -> null
         # (8 unchanged attributes hidden)
 
@@ -1326,7 +1326,7 @@ Terraform will perform the following actions:
 
       - primary_network_interface {
           - delete_on_termination = true -> null
-          - network_interface_id  = "eni-06d52b946548031a6" -> null
+          - network_interface_id  = "eni-008eff21f907376f5" -> null
         }
 
       - private_dns_name_options {
@@ -1354,7 +1354,7 @@ Terraform will perform the following actions:
               - "Tier"        = "Desarrollo y Pruebas"
             } -> null
           - throughput            = 125 -> null
-          - volume_id             = "vol-0568253a0ac544141" -> null
+          - volume_id             = "vol-0774e3eb1c79875b8" -> null
           - volume_size           = 10 -> null
           - volume_type           = "gp3" -> null
         }
@@ -1363,7 +1363,7 @@ Terraform will perform the following actions:
   # module.servidor_backend[1].aws_instance.this will be destroyed
   - resource "aws_instance" "this" {
       - ami                                  = "ami-0a084a1652a5603a3" -> null
-      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-0da0fcd176e137963" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-091bb67ebc871d14a" -> null
       - associate_public_ip_address          = true -> null
       - availability_zone                    = "us-east-1b" -> null
       - disable_api_stop                     = false -> null
@@ -1373,7 +1373,7 @@ Terraform will perform the following actions:
       - get_password_data                    = false -> null
       - hibernation                          = false -> null
       - iam_instance_profile                 = "LabInstanceProfile" -> null
-      - id                                   = "i-0da0fcd176e137963" -> null
+      - id                                   = "i-091bb67ebc871d14a" -> null
       - instance_initiated_shutdown_behavior = "stop" -> null
       - instance_state                       = "running" -> null
       - instance_type                        = "t3.micro" -> null
@@ -1381,16 +1381,16 @@ Terraform will perform the following actions:
       - ipv6_addresses                       = [] -> null
       - monitoring                           = false -> null
       - placement_partition_number           = 0 -> null
-      - primary_network_interface_id         = "eni-000c3bb785761987e" -> null
-      - private_dns                          = "ip-10-40-2-18.ec2.internal" -> null
-      - private_ip                           = "10.40.2.18" -> null
-      - public_dns                           = "ec2-54-221-119-126.compute-1.amazonaws.com" -> null
-      - public_ip                            = "54.221.119.126" -> null
+      - primary_network_interface_id         = "eni-08fa067e847391269" -> null
+      - private_dns                          = "ip-10-40-2-118.ec2.internal" -> null
+      - private_ip                           = "10.40.2.118" -> null
+      - public_dns                           = "ec2-3-80-190-184.compute-1.amazonaws.com" -> null
+      - public_ip                            = "3.80.190.184" -> null
       - region                               = "us-east-1" -> null
       - secondary_private_ips                = [] -> null
       - security_groups                      = [] -> null
       - source_dest_check                    = true -> null
-      - subnet_id                            = "subnet-0ce9ad9d27de2e50f" -> null
+      - subnet_id                            = "subnet-0c4fff46de1950c95" -> null
       - tags                                 = {
           - "Asignatura"  = "AUY1103-IaC-I"
           - "Empresa"     = "duoc"
@@ -1474,7 +1474,7 @@ Terraform will perform the following actions:
         EOT -> null
       - user_data_replace_on_change          = false -> null
       - vpc_security_group_ids               = [
-          - "sg-0795becab2bb72b52",
+          - "sg-09648d9022d535873",
         ] -> null
         # (8 unchanged attributes hidden)
 
@@ -1510,7 +1510,7 @@ Terraform will perform the following actions:
 
       - primary_network_interface {
           - delete_on_termination = true -> null
-          - network_interface_id  = "eni-000c3bb785761987e" -> null
+          - network_interface_id  = "eni-08fa067e847391269" -> null
         }
 
       - private_dns_name_options {
@@ -1538,7 +1538,7 @@ Terraform will perform the following actions:
               - "Tier"        = "Desarrollo y Pruebas"
             } -> null
           - throughput            = 125 -> null
-          - volume_id             = "vol-00483d0b7ec241567" -> null
+          - volume_id             = "vol-0cd54767bc9074d1b" -> null
           - volume_size           = 10 -> null
           - volume_type           = "gp3" -> null
         }
@@ -1547,7 +1547,7 @@ Terraform will perform the following actions:
   # module.servidor_backend[2].aws_instance.this will be destroyed
   - resource "aws_instance" "this" {
       - ami                                  = "ami-0a084a1652a5603a3" -> null
-      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-039500035b7243757" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-084938ad75443b9e9" -> null
       - associate_public_ip_address          = true -> null
       - availability_zone                    = "us-east-1a" -> null
       - disable_api_stop                     = false -> null
@@ -1557,7 +1557,7 @@ Terraform will perform the following actions:
       - get_password_data                    = false -> null
       - hibernation                          = false -> null
       - iam_instance_profile                 = "LabInstanceProfile" -> null
-      - id                                   = "i-039500035b7243757" -> null
+      - id                                   = "i-084938ad75443b9e9" -> null
       - instance_initiated_shutdown_behavior = "stop" -> null
       - instance_state                       = "running" -> null
       - instance_type                        = "t3.micro" -> null
@@ -1565,16 +1565,16 @@ Terraform will perform the following actions:
       - ipv6_addresses                       = [] -> null
       - monitoring                           = false -> null
       - placement_partition_number           = 0 -> null
-      - primary_network_interface_id         = "eni-052d9fe1ef8ee076a" -> null
-      - private_dns                          = "ip-10-40-1-92.ec2.internal" -> null
-      - private_ip                           = "10.40.1.92" -> null
-      - public_dns                           = "ec2-23-23-22-158.compute-1.amazonaws.com" -> null
-      - public_ip                            = "23.23.22.158" -> null
+      - primary_network_interface_id         = "eni-035c383a955b30347" -> null
+      - private_dns                          = "ip-10-40-1-201.ec2.internal" -> null
+      - private_ip                           = "10.40.1.201" -> null
+      - public_dns                           = "ec2-35-174-111-26.compute-1.amazonaws.com" -> null
+      - public_ip                            = "35.174.111.26" -> null
       - region                               = "us-east-1" -> null
       - secondary_private_ips                = [] -> null
       - security_groups                      = [] -> null
       - source_dest_check                    = true -> null
-      - subnet_id                            = "subnet-017cdcaea79d04de8" -> null
+      - subnet_id                            = "subnet-0bd3b756ecc9d57c6" -> null
       - tags                                 = {
           - "Asignatura"  = "AUY1103-IaC-I"
           - "Empresa"     = "duoc"
@@ -1658,7 +1658,7 @@ Terraform will perform the following actions:
         EOT -> null
       - user_data_replace_on_change          = false -> null
       - vpc_security_group_ids               = [
-          - "sg-0795becab2bb72b52",
+          - "sg-09648d9022d535873",
         ] -> null
         # (8 unchanged attributes hidden)
 
@@ -1694,7 +1694,7 @@ Terraform will perform the following actions:
 
       - primary_network_interface {
           - delete_on_termination = true -> null
-          - network_interface_id  = "eni-052d9fe1ef8ee076a" -> null
+          - network_interface_id  = "eni-035c383a955b30347" -> null
         }
 
       - private_dns_name_options {
@@ -1722,7 +1722,7 @@ Terraform will perform the following actions:
               - "Tier"        = "Desarrollo y Pruebas"
             } -> null
           - throughput            = 125 -> null
-          - volume_id             = "vol-0140f52dc31ae50a8" -> null
+          - volume_id             = "vol-0cffde5a9766d6f9c" -> null
           - volume_size           = 10 -> null
           - volume_type           = "gp3" -> null
         }
@@ -1731,7 +1731,7 @@ Terraform will perform the following actions:
   # module.servidor_estatico.aws_instance.this will be destroyed
   - resource "aws_instance" "this" {
       - ami                                  = "ami-0a084a1652a5603a3" -> null
-      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-037e9642ea664cad0" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:instance/i-0676eec9602dd7a59" -> null
       - associate_public_ip_address          = true -> null
       - availability_zone                    = "us-east-1a" -> null
       - disable_api_stop                     = false -> null
@@ -1741,7 +1741,7 @@ Terraform will perform the following actions:
       - get_password_data                    = false -> null
       - hibernation                          = false -> null
       - iam_instance_profile                 = "LabInstanceProfile" -> null
-      - id                                   = "i-037e9642ea664cad0" -> null
+      - id                                   = "i-0676eec9602dd7a59" -> null
       - instance_initiated_shutdown_behavior = "stop" -> null
       - instance_state                       = "running" -> null
       - instance_type                        = "t3.micro" -> null
@@ -1749,16 +1749,16 @@ Terraform will perform the following actions:
       - ipv6_addresses                       = [] -> null
       - monitoring                           = false -> null
       - placement_partition_number           = 0 -> null
-      - primary_network_interface_id         = "eni-082bd2302456f2561" -> null
-      - private_dns                          = "ip-10-40-1-18.ec2.internal" -> null
-      - private_ip                           = "10.40.1.18" -> null
-      - public_dns                           = "ec2-13-218-145-91.compute-1.amazonaws.com" -> null
-      - public_ip                            = "13.218.145.91" -> null
+      - primary_network_interface_id         = "eni-0593de86df82c9413" -> null
+      - private_dns                          = "ip-10-40-1-206.ec2.internal" -> null
+      - private_ip                           = "10.40.1.206" -> null
+      - public_dns                           = "ec2-13-222-147-111.compute-1.amazonaws.com" -> null
+      - public_ip                            = "13.222.147.111" -> null
       - region                               = "us-east-1" -> null
       - secondary_private_ips                = [] -> null
       - security_groups                      = [] -> null
       - source_dest_check                    = true -> null
-      - subnet_id                            = "subnet-017cdcaea79d04de8" -> null
+      - subnet_id                            = "subnet-0bd3b756ecc9d57c6" -> null
       - tags                                 = {
           - "Asignatura"  = "AUY1103-IaC-I"
           - "Empresa"     = "duoc"
@@ -1837,7 +1837,7 @@ Terraform will perform the following actions:
         EOT -> null
       - user_data_replace_on_change          = false -> null
       - vpc_security_group_ids               = [
-          - "sg-0ccb4243a4143c561",
+          - "sg-0d8b5daf723d7af60",
         ] -> null
         # (8 unchanged attributes hidden)
 
@@ -1873,7 +1873,7 @@ Terraform will perform the following actions:
 
       - primary_network_interface {
           - delete_on_termination = true -> null
-          - network_interface_id  = "eni-082bd2302456f2561" -> null
+          - network_interface_id  = "eni-0593de86df82c9413" -> null
         }
 
       - private_dns_name_options {
@@ -1901,7 +1901,7 @@ Terraform will perform the following actions:
               - "Tier"        = "Desarrollo y Pruebas"
             } -> null
           - throughput            = 125 -> null
-          - volume_id             = "vol-0aaa5f33b89e558f9" -> null
+          - volume_id             = "vol-0d8cdb40212981432" -> null
           - volume_size           = 10 -> null
           - volume_type           = "gp3" -> null
         }
@@ -1909,7 +1909,7 @@ Terraform will perform the following actions:
 
   # module.static_web_sg.aws_security_group.this will be destroyed
   - resource "aws_security_group" "this" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0ccb4243a4143c561" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0d8b5daf723d7af60" -> null
       - description            = "SG para servidor web estatico: HTTP desde ALB web y politicas filtradas por ambiente" -> null
       - egress                 = [
           - {
@@ -1926,7 +1926,7 @@ Terraform will perform the following actions:
               - to_port          = 0
             },
         ] -> null
-      - id                     = "sg-0ccb4243a4143c561" -> null
+      - id                     = "sg-0d8b5daf723d7af60" -> null
       - ingress                = [
           - {
               - cidr_blocks      = [
@@ -1975,7 +1975,7 @@ Terraform will perform the following actions:
               - prefix_list_ids  = []
               - protocol         = "tcp"
               - security_groups  = [
-                  - "sg-09aec26b325b26c2e",
+                  - "sg-070d1ab82f138f7f8",
                 ]
               - self             = false
               - to_port          = 80
@@ -2011,24 +2011,24 @@ Terraform will perform the following actions:
           - "Role"        = "Web-EC2-SG"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_default_network_acl.this[0] will be destroyed
   - resource "aws_default_network_acl" "this" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:network-acl/acl-028bad11067011e91" -> null
-      - default_network_acl_id = "acl-028bad11067011e91" -> null
-      - id                     = "acl-028bad11067011e91" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:network-acl/acl-088d01a778c3d6979" -> null
+      - default_network_acl_id = "acl-088d01a778c3d6979" -> null
+      - id                     = "acl-088d01a778c3d6979" -> null
       - owner_id               = "897457304579" -> null
       - region                 = "us-east-1" -> null
       - subnet_ids             = [
-          - "subnet-00aac6e608ca18d2a",
-          - "subnet-017cdcaea79d04de8",
-          - "subnet-018975c18b83e5af1",
-          - "subnet-05630c0f24f5bc2d6",
-          - "subnet-0a84544da94ddb19b",
-          - "subnet-0ce9ad9d27de2e50f",
+          - "subnet-07296e825997c47a4",
+          - "subnet-093a51da445a69591",
+          - "subnet-0aa676ba4e3011102",
+          - "subnet-0b5757528f9a58d7f",
+          - "subnet-0bd3b756ecc9d57c6",
+          - "subnet-0c4fff46de1950c95",
         ] -> null
       - tags                   = {
           - "Asignatura"  = "AUY1103-IaC-I"
@@ -2054,7 +2054,7 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
 
       - egress {
           - action          = "allow" -> null
@@ -2105,9 +2105,9 @@ Terraform will perform the following actions:
 
   # module.vpc.aws_default_route_table.default[0] will be destroyed
   - resource "aws_default_route_table" "default" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-02f9fbf9c8ab6a24a" -> null
-      - default_route_table_id = "rtb-02f9fbf9c8ab6a24a" -> null
-      - id                     = "rtb-02f9fbf9c8ab6a24a" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-079184b5e7bf49b6d" -> null
+      - default_route_table_id = "rtb-079184b5e7bf49b6d" -> null
+      - id                     = "rtb-079184b5e7bf49b6d" -> null
       - owner_id               = "897457304579" -> null
       - propagating_vgws       = [] -> null
       - region                 = "us-east-1" -> null
@@ -2136,7 +2136,7 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
 
       - timeouts {
           - create = "5m" -> null
@@ -2146,10 +2146,10 @@ Terraform will perform the following actions:
 
   # module.vpc.aws_default_security_group.this[0] will be destroyed
   - resource "aws_default_security_group" "this" {
-      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0e1fa950c82a57009" -> null
+      - arn                    = "arn:aws:ec2:us-east-1:897457304579:security-group/sg-0d17c1647d7e57838" -> null
       - description            = "default VPC security group" -> null
       - egress                 = [] -> null
-      - id                     = "sg-0e1fa950c82a57009" -> null
+      - id                     = "sg-0d17c1647d7e57838" -> null
       - ingress                = [] -> null
       - name                   = "default" -> null
       - owner_id               = "897457304579" -> null
@@ -2179,14 +2179,14 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                 = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                 = "vpc-07e03edd11277888a" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_internet_gateway.this[0] will be destroyed
   - resource "aws_internet_gateway" "this" {
-      - arn      = "arn:aws:ec2:us-east-1:897457304579:internet-gateway/igw-02276e36dd2911bd5" -> null
-      - id       = "igw-02276e36dd2911bd5" -> null
+      - arn      = "arn:aws:ec2:us-east-1:897457304579:internet-gateway/igw-0363000d281e7cfe6" -> null
+      - id       = "igw-0363000d281e7cfe6" -> null
       - owner_id = "897457304579" -> null
       - region   = "us-east-1" -> null
       - tags     = {
@@ -2213,18 +2213,18 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id   = "vpc-0a5289715aaef7201" -> null
+      - vpc_id   = "vpc-07e03edd11277888a" -> null
     }
 
   # module.vpc.aws_route.database_internet_gateway[0] will be destroyed
   - resource "aws_route" "database_internet_gateway" {
       - destination_cidr_block      = "0.0.0.0/0" -> null
-      - gateway_id                  = "igw-02276e36dd2911bd5" -> null
-      - id                          = "r-rtb-039cb3e8843324ef21080289494" -> null
+      - gateway_id                  = "igw-0363000d281e7cfe6" -> null
+      - id                          = "r-rtb-00cc32e0b04cd63ed1080289494" -> null
       - igw_firewall                = [] -> null
       - origin                      = "CreateRoute" -> null
       - region                      = "us-east-1" -> null
-      - route_table_id              = "rtb-039cb3e8843324ef2" -> null
+      - route_table_id              = "rtb-00cc32e0b04cd63ed" -> null
       - state                       = "active" -> null
         # (14 unchanged attributes hidden)
 
@@ -2236,12 +2236,12 @@ Terraform will perform the following actions:
   # module.vpc.aws_route.public_internet_gateway[0] will be destroyed
   - resource "aws_route" "public_internet_gateway" {
       - destination_cidr_block      = "0.0.0.0/0" -> null
-      - gateway_id                  = "igw-02276e36dd2911bd5" -> null
-      - id                          = "r-rtb-09be8a5a0bf2a36f81080289494" -> null
+      - gateway_id                  = "igw-0363000d281e7cfe6" -> null
+      - id                          = "r-rtb-05db6e3411939ad4c1080289494" -> null
       - igw_firewall                = [] -> null
       - origin                      = "CreateRoute" -> null
       - region                      = "us-east-1" -> null
-      - route_table_id              = "rtb-09be8a5a0bf2a36f8" -> null
+      - route_table_id              = "rtb-05db6e3411939ad4c" -> null
       - state                       = "active" -> null
         # (14 unchanged attributes hidden)
 
@@ -2252,15 +2252,15 @@ Terraform will perform the following actions:
 
   # module.vpc.aws_route_table.database[0] will be destroyed
   - resource "aws_route_table" "database" {
-      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-039cb3e8843324ef2" -> null
-      - id               = "rtb-039cb3e8843324ef2" -> null
+      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-00cc32e0b04cd63ed" -> null
+      - id               = "rtb-00cc32e0b04cd63ed" -> null
       - owner_id         = "897457304579" -> null
       - propagating_vgws = [] -> null
       - region           = "us-east-1" -> null
       - route            = [
           - {
               - cidr_block                 = "0.0.0.0/0"
-              - gateway_id                 = "igw-02276e36dd2911bd5"
+              - gateway_id                 = "igw-0363000d281e7cfe6"
                 # (12 unchanged attributes hidden)
             },
         ] -> null
@@ -2288,13 +2288,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id           = "vpc-0a5289715aaef7201" -> null
+      - vpc_id           = "vpc-07e03edd11277888a" -> null
     }
 
   # module.vpc.aws_route_table.private[0] will be destroyed
   - resource "aws_route_table" "private" {
-      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-0144e118b28a33e6f" -> null
-      - id               = "rtb-0144e118b28a33e6f" -> null
+      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-0431c5820833a67d7" -> null
+      - id               = "rtb-0431c5820833a67d7" -> null
       - owner_id         = "897457304579" -> null
       - propagating_vgws = [] -> null
       - region           = "us-east-1" -> null
@@ -2323,13 +2323,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id           = "vpc-0a5289715aaef7201" -> null
+      - vpc_id           = "vpc-07e03edd11277888a" -> null
     }
 
   # module.vpc.aws_route_table.private[1] will be destroyed
   - resource "aws_route_table" "private" {
-      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-0a453ee54c1e94e4d" -> null
-      - id               = "rtb-0a453ee54c1e94e4d" -> null
+      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-088a0faee50b6f2a9" -> null
+      - id               = "rtb-088a0faee50b6f2a9" -> null
       - owner_id         = "897457304579" -> null
       - propagating_vgws = [] -> null
       - region           = "us-east-1" -> null
@@ -2358,20 +2358,20 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id           = "vpc-0a5289715aaef7201" -> null
+      - vpc_id           = "vpc-07e03edd11277888a" -> null
     }
 
   # module.vpc.aws_route_table.public[0] will be destroyed
   - resource "aws_route_table" "public" {
-      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-09be8a5a0bf2a36f8" -> null
-      - id               = "rtb-09be8a5a0bf2a36f8" -> null
+      - arn              = "arn:aws:ec2:us-east-1:897457304579:route-table/rtb-05db6e3411939ad4c" -> null
+      - id               = "rtb-05db6e3411939ad4c" -> null
       - owner_id         = "897457304579" -> null
       - propagating_vgws = [] -> null
       - region           = "us-east-1" -> null
       - route            = [
           - {
               - cidr_block                 = "0.0.0.0/0"
-              - gateway_id                 = "igw-02276e36dd2911bd5"
+              - gateway_id                 = "igw-0363000d281e7cfe6"
                 # (12 unchanged attributes hidden)
             },
         ] -> null
@@ -2399,66 +2399,66 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id           = "vpc-0a5289715aaef7201" -> null
+      - vpc_id           = "vpc-07e03edd11277888a" -> null
     }
 
   # module.vpc.aws_route_table_association.database[0] will be destroyed
   - resource "aws_route_table_association" "database" {
-      - id             = "rtbassoc-0c6ce2e22319b22b7" -> null
+      - id             = "rtbassoc-0ec574ae0d866da29" -> null
       - region         = "us-east-1" -> null
-      - route_table_id = "rtb-039cb3e8843324ef2" -> null
-      - subnet_id      = "subnet-00aac6e608ca18d2a" -> null
+      - route_table_id = "rtb-00cc32e0b04cd63ed" -> null
+      - subnet_id      = "subnet-093a51da445a69591" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_route_table_association.database[1] will be destroyed
   - resource "aws_route_table_association" "database" {
-      - id             = "rtbassoc-0940f1d389592508a" -> null
+      - id             = "rtbassoc-08bbd2d16df48ed70" -> null
       - region         = "us-east-1" -> null
-      - route_table_id = "rtb-039cb3e8843324ef2" -> null
-      - subnet_id      = "subnet-05630c0f24f5bc2d6" -> null
+      - route_table_id = "rtb-00cc32e0b04cd63ed" -> null
+      - subnet_id      = "subnet-0b5757528f9a58d7f" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_route_table_association.private[0] will be destroyed
   - resource "aws_route_table_association" "private" {
-      - id             = "rtbassoc-0b9c26142c5e0d74c" -> null
+      - id             = "rtbassoc-093961d59db823aa9" -> null
       - region         = "us-east-1" -> null
-      - route_table_id = "rtb-0144e118b28a33e6f" -> null
-      - subnet_id      = "subnet-0a84544da94ddb19b" -> null
+      - route_table_id = "rtb-0431c5820833a67d7" -> null
+      - subnet_id      = "subnet-07296e825997c47a4" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_route_table_association.private[1] will be destroyed
   - resource "aws_route_table_association" "private" {
-      - id             = "rtbassoc-02da83317e63ecf94" -> null
+      - id             = "rtbassoc-0aadab4426d96bbaa" -> null
       - region         = "us-east-1" -> null
-      - route_table_id = "rtb-0a453ee54c1e94e4d" -> null
-      - subnet_id      = "subnet-018975c18b83e5af1" -> null
+      - route_table_id = "rtb-088a0faee50b6f2a9" -> null
+      - subnet_id      = "subnet-0aa676ba4e3011102" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_route_table_association.public[0] will be destroyed
   - resource "aws_route_table_association" "public" {
-      - id             = "rtbassoc-06bc932cdf304923e" -> null
+      - id             = "rtbassoc-001ead4cef43d2a0a" -> null
       - region         = "us-east-1" -> null
-      - route_table_id = "rtb-09be8a5a0bf2a36f8" -> null
-      - subnet_id      = "subnet-017cdcaea79d04de8" -> null
+      - route_table_id = "rtb-05db6e3411939ad4c" -> null
+      - subnet_id      = "subnet-0bd3b756ecc9d57c6" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_route_table_association.public[1] will be destroyed
   - resource "aws_route_table_association" "public" {
-      - id             = "rtbassoc-0b3f39be121a08f8e" -> null
+      - id             = "rtbassoc-05fd4be94da1cb87e" -> null
       - region         = "us-east-1" -> null
-      - route_table_id = "rtb-09be8a5a0bf2a36f8" -> null
-      - subnet_id      = "subnet-0ce9ad9d27de2e50f" -> null
+      - route_table_id = "rtb-05db6e3411939ad4c" -> null
+      - subnet_id      = "subnet-0c4fff46de1950c95" -> null
         # (1 unchanged attribute hidden)
     }
 
   # module.vpc.aws_subnet.database[0] will be destroyed
   - resource "aws_subnet" "database" {
-      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-00aac6e608ca18d2a" -> null
+      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-093a51da445a69591" -> null
       - assign_ipv6_address_on_creation                = false -> null
       - availability_zone                              = "us-east-1a" -> null
       - availability_zone_id                           = "use1-az2" -> null
@@ -2467,7 +2467,7 @@ Terraform will perform the following actions:
       - enable_lni_at_device_index                     = 0 -> null
       - enable_resource_name_dns_a_record_on_launch    = false -> null
       - enable_resource_name_dns_aaaa_record_on_launch = false -> null
-      - id                                             = "subnet-00aac6e608ca18d2a" -> null
+      - id                                             = "subnet-093a51da445a69591" -> null
       - ipv6_native                                    = false -> null
       - map_customer_owned_ip_on_launch                = false -> null
       - map_public_ip_on_launch                        = false -> null
@@ -2498,13 +2498,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                         = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                         = "vpc-07e03edd11277888a" -> null
         # (5 unchanged attributes hidden)
     }
 
   # module.vpc.aws_subnet.database[1] will be destroyed
   - resource "aws_subnet" "database" {
-      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-05630c0f24f5bc2d6" -> null
+      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-0b5757528f9a58d7f" -> null
       - assign_ipv6_address_on_creation                = false -> null
       - availability_zone                              = "us-east-1b" -> null
       - availability_zone_id                           = "use1-az4" -> null
@@ -2513,7 +2513,7 @@ Terraform will perform the following actions:
       - enable_lni_at_device_index                     = 0 -> null
       - enable_resource_name_dns_a_record_on_launch    = false -> null
       - enable_resource_name_dns_aaaa_record_on_launch = false -> null
-      - id                                             = "subnet-05630c0f24f5bc2d6" -> null
+      - id                                             = "subnet-0b5757528f9a58d7f" -> null
       - ipv6_native                                    = false -> null
       - map_customer_owned_ip_on_launch                = false -> null
       - map_public_ip_on_launch                        = false -> null
@@ -2544,13 +2544,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                         = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                         = "vpc-07e03edd11277888a" -> null
         # (5 unchanged attributes hidden)
     }
 
   # module.vpc.aws_subnet.private[0] will be destroyed
   - resource "aws_subnet" "private" {
-      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-0a84544da94ddb19b" -> null
+      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-07296e825997c47a4" -> null
       - assign_ipv6_address_on_creation                = false -> null
       - availability_zone                              = "us-east-1a" -> null
       - availability_zone_id                           = "use1-az2" -> null
@@ -2559,7 +2559,7 @@ Terraform will perform the following actions:
       - enable_lni_at_device_index                     = 0 -> null
       - enable_resource_name_dns_a_record_on_launch    = false -> null
       - enable_resource_name_dns_aaaa_record_on_launch = false -> null
-      - id                                             = "subnet-0a84544da94ddb19b" -> null
+      - id                                             = "subnet-07296e825997c47a4" -> null
       - ipv6_native                                    = false -> null
       - map_customer_owned_ip_on_launch                = false -> null
       - map_public_ip_on_launch                        = false -> null
@@ -2590,13 +2590,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                         = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                         = "vpc-07e03edd11277888a" -> null
         # (5 unchanged attributes hidden)
     }
 
   # module.vpc.aws_subnet.private[1] will be destroyed
   - resource "aws_subnet" "private" {
-      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-018975c18b83e5af1" -> null
+      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-0aa676ba4e3011102" -> null
       - assign_ipv6_address_on_creation                = false -> null
       - availability_zone                              = "us-east-1b" -> null
       - availability_zone_id                           = "use1-az4" -> null
@@ -2605,7 +2605,7 @@ Terraform will perform the following actions:
       - enable_lni_at_device_index                     = 0 -> null
       - enable_resource_name_dns_a_record_on_launch    = false -> null
       - enable_resource_name_dns_aaaa_record_on_launch = false -> null
-      - id                                             = "subnet-018975c18b83e5af1" -> null
+      - id                                             = "subnet-0aa676ba4e3011102" -> null
       - ipv6_native                                    = false -> null
       - map_customer_owned_ip_on_launch                = false -> null
       - map_public_ip_on_launch                        = false -> null
@@ -2636,13 +2636,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                         = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                         = "vpc-07e03edd11277888a" -> null
         # (5 unchanged attributes hidden)
     }
 
   # module.vpc.aws_subnet.public[0] will be destroyed
   - resource "aws_subnet" "public" {
-      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-017cdcaea79d04de8" -> null
+      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-0bd3b756ecc9d57c6" -> null
       - assign_ipv6_address_on_creation                = false -> null
       - availability_zone                              = "us-east-1a" -> null
       - availability_zone_id                           = "use1-az2" -> null
@@ -2651,7 +2651,7 @@ Terraform will perform the following actions:
       - enable_lni_at_device_index                     = 0 -> null
       - enable_resource_name_dns_a_record_on_launch    = false -> null
       - enable_resource_name_dns_aaaa_record_on_launch = false -> null
-      - id                                             = "subnet-017cdcaea79d04de8" -> null
+      - id                                             = "subnet-0bd3b756ecc9d57c6" -> null
       - ipv6_native                                    = false -> null
       - map_customer_owned_ip_on_launch                = false -> null
       - map_public_ip_on_launch                        = false -> null
@@ -2682,13 +2682,13 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                         = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                         = "vpc-07e03edd11277888a" -> null
         # (5 unchanged attributes hidden)
     }
 
   # module.vpc.aws_subnet.public[1] will be destroyed
   - resource "aws_subnet" "public" {
-      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-0ce9ad9d27de2e50f" -> null
+      - arn                                            = "arn:aws:ec2:us-east-1:897457304579:subnet/subnet-0c4fff46de1950c95" -> null
       - assign_ipv6_address_on_creation                = false -> null
       - availability_zone                              = "us-east-1b" -> null
       - availability_zone_id                           = "use1-az4" -> null
@@ -2697,7 +2697,7 @@ Terraform will perform the following actions:
       - enable_lni_at_device_index                     = 0 -> null
       - enable_resource_name_dns_a_record_on_launch    = false -> null
       - enable_resource_name_dns_aaaa_record_on_launch = false -> null
-      - id                                             = "subnet-0ce9ad9d27de2e50f" -> null
+      - id                                             = "subnet-0c4fff46de1950c95" -> null
       - ipv6_native                                    = false -> null
       - map_customer_owned_ip_on_launch                = false -> null
       - map_public_ip_on_launch                        = false -> null
@@ -2728,26 +2728,26 @@ Terraform will perform the following actions:
           - "Region"      = "us-east-1"
           - "Tier"        = "Desarrollo y Pruebas"
         } -> null
-      - vpc_id                                         = "vpc-0a5289715aaef7201" -> null
+      - vpc_id                                         = "vpc-07e03edd11277888a" -> null
         # (5 unchanged attributes hidden)
     }
 
   # module.vpc.aws_vpc.this[0] will be destroyed
   - resource "aws_vpc" "this" {
-      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:vpc/vpc-0a5289715aaef7201" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:897457304579:vpc/vpc-07e03edd11277888a" -> null
       - assign_generated_ipv6_cidr_block     = false -> null
       - cidr_block                           = "10.40.0.0/16" -> null
-      - default_network_acl_id               = "acl-028bad11067011e91" -> null
-      - default_route_table_id               = "rtb-02f9fbf9c8ab6a24a" -> null
-      - default_security_group_id            = "sg-0e1fa950c82a57009" -> null
+      - default_network_acl_id               = "acl-088d01a778c3d6979" -> null
+      - default_route_table_id               = "rtb-079184b5e7bf49b6d" -> null
+      - default_security_group_id            = "sg-0d17c1647d7e57838" -> null
       - dhcp_options_id                      = "dopt-0325df18769c61e22" -> null
       - enable_dns_hostnames                 = true -> null
       - enable_dns_support                   = true -> null
       - enable_network_address_usage_metrics = false -> null
-      - id                                   = "vpc-0a5289715aaef7201" -> null
+      - id                                   = "vpc-07e03edd11277888a" -> null
       - instance_tenancy                     = "default" -> null
       - ipv6_netmask_length                  = 0 -> null
-      - main_route_table_id                  = "rtb-02f9fbf9c8ab6a24a" -> null
+      - main_route_table_id                  = "rtb-079184b5e7bf49b6d" -> null
       - network_firewall_association         = [] -> null
       - owner_id                             = "897457304579" -> null
       - region                               = "us-east-1" -> null
@@ -2781,11 +2781,11 @@ Terraform will perform the following actions:
 Plan: 0 to add, 0 to change, 52 to destroy.
 
 Changes to Outputs:
-  - alb_backends_api_url             = "http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com" -> null
-  - alb_sitio_estatico_url           = "http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com" -> null
+  - alb_backends_api_url             = "http://duoc-caro-flefil-dev-api-1802301797.us-east-1.elb.amazonaws.com" -> null
+  - alb_sitio_estatico_url           = "http://duoc-caro-flefil-dev-web-2139265999.us-east-1.elb.amazonaws.com" -> null
   - backends_docker_ids              = [
-      - "i-0903871004f8e904c",
-      - "i-0da0fcd176e137963",
+      - "i-073fa9d5f0e41baba",
+      - "i-091bb67ebc871d14a",
     ] -> null
   - cuenta_aws_y_region              = {
       - account_id = "897457304579"
@@ -2852,150 +2852,108 @@ Changes to Outputs:
       - manifest_key = "manifests/dev-platform.json"
     } -> null
   - security_groups_ids              = {
-      - alb_api    = "sg-0dbe0183cae219401"
-      - alb_web    = "sg-09aec26b325b26c2e"
-      - backend    = "sg-0795becab2bb72b52"
-      - rds        = "sg-0d568da9f236af00d"
-      - static_web = "sg-0ccb4243a4143c561"
+      - alb_api    = "sg-0d2535d446a7d973f"
+      - alb_web    = "sg-070d1ab82f138f7f8"
+      - backend    = "sg-09648d9022d535873"
+      - rds        = "sg-082dcd60a658ce16e"
+      - static_web = "sg-0d8b5daf723d7af60"
     } -> null
-  - servidor_estatico_id             = "i-037e9642ea664cad0" -> null
+  - servidor_estatico_id             = "i-0676eec9602dd7a59" -> null
   - subredes_datos_estado            = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng" -> null
-module.vpc.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-0b9c26142c5e0d74c]
-module.vpc.aws_route_table_association.database[0]: Destroying... [id=rtbassoc-0c6ce2e22319b22b7]
-module.vpc.aws_route_table_association.database[1]: Destroying... [id=rtbassoc-0940f1d389592508a]
-aws_lb_target_group_attachment.backend_attachment[0]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80]
-module.vpc.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-02da83317e63ecf94]
-aws_lb_target_group_attachment.backend_attachment[1]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80]
-aws_lb_target_group_attachment.static_attachment: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
-module.vpc.aws_default_security_group.this[0]: Destroying... [id=sg-0e1fa950c82a57009]
-module.vpc.aws_default_security_group.this[0]: Destruction complete after 0s
-module.vpc.aws_default_network_acl.this[0]: Destroying... [id=acl-028bad11067011e91]
-aws_db_instance.mysql: Destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI]
-aws_lb_listener.http["web"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e]
-module.vpc.aws_default_network_acl.this[0]: Destruction complete after 0s
-aws_s3_object.platform_manifest: Destroying... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
-aws_lb_target_group_attachment.backend_attachment[0]: Destruction complete after 1s
-module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-06bc932cdf304923e]
-aws_lb_target_group_attachment.static_attachment: Destruction complete after 1s
-aws_lb_target_group_attachment.backend_attachment[2]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-039500035b7243757,80]
-aws_lb_listener.http["web"]: Destruction complete after 1s
-module.vpc.aws_default_route_table.default[0]: Destroying... [id=rtb-02f9fbf9c8ab6a24a]
-module.vpc.aws_default_route_table.default[0]: Destruction complete after 0s
+aws_lb_target_group_attachment.backend_attachment[2]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-084938ad75443b9e9,80]
+aws_lb_target_group_attachment.static_attachment: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e,i-0676eec9602dd7a59,80]
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-001ead4cef43d2a0a]
+module.vpc.aws_default_security_group.this[0]: Destroying... [id=sg-0d17c1647d7e57838]
+module.vpc.aws_route.public_internet_gateway[0]: Destroying... [id=r-rtb-05db6e3411939ad4c1080289494]
+module.vpc.aws_route.database_internet_gateway[0]: Destroying... [id=r-rtb-00cc32e0b04cd63ed1080289494]
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-05fd4be94da1cb87e]
+module.vpc.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-0aadab4426d96bbaa]
 aws_s3_object.banner_institucional: Destroying... [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
-aws_lb_target_group_attachment.backend_attachment[1]: Destruction complete after 1s
-module.vpc.aws_route.database_internet_gateway[0]: Destroying... [id=r-rtb-039cb3e8843324ef21080289494]
-aws_lb_target_group_attachment.backend_attachment[2]: Destruction complete after 0s
-module.vpc.aws_route.public_internet_gateway[0]: Destroying... [id=r-rtb-09be8a5a0bf2a36f81080289494]
-module.vpc.aws_route_table_association.database[1]: Destruction complete after 1s
-module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0b3f39be121a08f8e]
-module.vpc.aws_route_table_association.private[0]: Destruction complete after 1s
-aws_lb_listener.http["api"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901]
-aws_s3_object.platform_manifest: Destruction complete after 1s
-module.servidor_estatico.aws_instance.this: Destroying... [id=i-037e9642ea664cad0]
-module.vpc.aws_route_table_association.database[0]: Destruction complete after 1s
-module.servidor_backend[1].aws_instance.this: Destroying... [id=i-0da0fcd176e137963]
-aws_lb_listener.http["api"]: Destruction complete after 0s
-module.servidor_backend[2].aws_instance.this: Destroying... [id=i-039500035b7243757]
-module.vpc.aws_route_table_association.public[0]: Destruction complete after 0s
-module.servidor_backend[0].aws_instance.this: Destroying... [id=i-0903871004f8e904c]
-aws_s3_object.banner_institucional: Destruction complete after 0s
-aws_lb.this["web"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
-module.vpc.aws_route_table_association.private[1]: Destruction complete after 1s
-aws_lb.this["api"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
+aws_db_instance.mysql: Destroying... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU]
+module.vpc.aws_default_security_group.this[0]: Destruction complete after 0s
+aws_lb_listener.http["web"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff/376be51db38c6591]
+aws_lb_target_group_attachment.backend_attachment[2]: Destruction complete after 1s
+module.vpc.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-093961d59db823aa9]
+aws_lb_target_group_attachment.static_attachment: Destruction complete after 1s
+aws_lb_target_group_attachment.backend_attachment[0]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-073fa9d5f0e41baba,80]
+aws_lb_listener.http["web"]: Destruction complete after 1s
+module.vpc.aws_default_network_acl.this[0]: Destroying... [id=acl-088d01a778c3d6979]
+module.vpc.aws_default_network_acl.this[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.database[0]: Destroying... [id=rtbassoc-0ec574ae0d866da29]
+aws_s3_object.banner_institucional: Destruction complete after 1s
+aws_lb_target_group_attachment.backend_attachment[1]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987,i-091bb67ebc871d14a,80]
+aws_lb_target_group_attachment.backend_attachment[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.database[1]: Destroying... [id=rtbassoc-08bbd2d16df48ed70]
+aws_lb_target_group_attachment.backend_attachment[1]: Destruction complete after 0s
+aws_s3_object.platform_manifest: Destroying... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 1s
+aws_lb_listener.http["api"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/27e18bb513089374/99b958d383ac81b2]
 module.vpc.aws_route_table_association.public[1]: Destruction complete after 1s
-aws_lb_target_group.this["api"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69]
-module.vpc.aws_route.database_internet_gateway[0]: Destruction complete after 1s
-aws_lb_target_group.this["web"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27]
-aws_lb_target_group.this["api"]: Destruction complete after 0s
-module.vpc.aws_route_table.private[1]: Destroying... [id=rtb-0a453ee54c1e94e4d]
+module.vpc.aws_default_route_table.default[0]: Destroying... [id=rtb-079184b5e7bf49b6d]
+module.vpc.aws_default_route_table.default[0]: Destruction complete after 0s
+module.servidor_estatico.aws_instance.this: Destroying... [id=i-0676eec9602dd7a59]
+module.vpc.aws_route_table_association.private[1]: Destruction complete after 1s
+module.servidor_backend[2].aws_instance.this: Destroying... [id=i-084938ad75443b9e9]
+aws_lb_listener.http["api"]: Destruction complete after 0s
+module.servidor_backend[0].aws_instance.this: Destroying... [id=i-073fa9d5f0e41baba]
+module.vpc.aws_route_table_association.private[0]: Destruction complete after 0s
 module.vpc.aws_route.public_internet_gateway[0]: Destruction complete after 1s
-module.vpc.aws_subnet.private[0]: Destroying... [id=subnet-0a84544da94ddb19b]
-aws_lb_target_group.this["web"]: Destruction complete after 0s
-module.vpc.aws_route_table.private[0]: Destroying... [id=rtb-0144e118b28a33e6f]
-module.vpc.aws_subnet.private[0]: Destruction complete after 1s
-module.vpc.aws_subnet.private[1]: Destroying... [id=subnet-018975c18b83e5af1]
-module.vpc.aws_route_table.private[1]: Destruction complete after 1s
-module.vpc.aws_route_table.database[0]: Destroying... [id=rtb-039cb3e8843324ef2]
-module.vpc.aws_route_table.private[0]: Destruction complete after 1s
-module.vpc.aws_route_table.public[0]: Destroying... [id=rtb-09be8a5a0bf2a36f8]
-module.vpc.aws_subnet.private[1]: Destruction complete after 0s
-module.vpc.aws_internet_gateway.this[0]: Destroying... [id=igw-02276e36dd2911bd5]
-module.vpc.aws_route_table.database[0]: Destruction complete after 1s
+aws_lb.this["api"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/27e18bb513089374]
+module.servidor_backend[1].aws_instance.this: Destroying... [id=i-091bb67ebc871d14a]
+module.vpc.aws_route_table_association.database[0]: Destruction complete after 0s
+aws_lb.this["web"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/9cc2edb5559b76ff]
+module.vpc.aws_route.database_internet_gateway[0]: Destruction complete after 1s
+aws_lb_target_group.this["web"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/a79cf6154b23304e]
+aws_lb_target_group.this["web"]: Destruction complete after 1s
+aws_lb_target_group.this["api"]: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/64cf53c08a017987]
+module.vpc.aws_route_table_association.database[1]: Destruction complete after 1s
+module.vpc.aws_subnet.private[0]: Destroying... [id=subnet-07296e825997c47a4]
+aws_lb_target_group.this["api"]: Destruction complete after 0s
+module.vpc.aws_subnet.private[1]: Destroying... [id=subnet-0aa676ba4e3011102]
+aws_s3_object.platform_manifest: Destruction complete after 1s
+module.vpc.aws_route_table.public[0]: Destroying... [id=rtb-05db6e3411939ad4c]
+module.vpc.aws_subnet.private[0]: Destruction complete after 0s
+module.vpc.aws_internet_gateway.this[0]: Destroying... [id=igw-0363000d281e7cfe6]
+module.vpc.aws_subnet.private[1]: Destruction complete after 1s
+module.vpc.aws_route_table.private[1]: Destroying... [id=rtb-088a0faee50b6f2a9]
 module.vpc.aws_route_table.public[0]: Destruction complete after 1s
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 00m10s elapsed]
-module.servidor_estatico.aws_instance.this: Still destroying... [id=i-037e9642ea664cad0, 00m10s elapsed]
-module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-0da0fcd176e137963, 00m10s elapsed]
-module.servidor_backend[2].aws_instance.this: Still destroying... [id=i-039500035b7243757, 00m10s elapsed]
-module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-0903871004f8e904c, 00m10s elapsed]
-aws_lb.this["web"]: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m10s elapsed]
-aws_lb.this["api"]: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m10s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 00m10s elapsed]
+module.vpc.aws_route_table.database[0]: Destroying... [id=rtb-00cc32e0b04cd63ed]
+module.vpc.aws_route_table.private[1]: Destruction complete after 1s
+module.vpc.aws_route_table.private[0]: Destroying... [id=rtb-0431c5820833a67d7]
+module.vpc.aws_route_table.database[0]: Destruction complete after 1s
+module.vpc.aws_route_table.private[0]: Destruction complete after 1s
+aws_db_instance.mysql: Still destroying... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU, 00m10s elapsed]
+aws_lb.this["api"]: Destruction complete after 10s
+module.servidor_estatico.aws_instance.this: Still destroying... [id=i-0676eec9602dd7a59, 00m10s elapsed]
+module.servidor_backend[2].aws_instance.this: Still destroying... [id=i-084938ad75443b9e9, 00m10s elapsed]
+module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-073fa9d5f0e41baba, 00m10s elapsed]
+module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-091bb67ebc871d14a, 00m10s elapsed]
+aws_lb.this["web"]: Still destroying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/9cc2edb5559b76ff, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0363000d281e7cfe6, 00m10s elapsed]
 aws_lb.this["web"]: Destruction complete after 18s
-aws_lb.this["api"]: Destruction complete after 18s
-module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Destroying... [id=sgrule-687756607]
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Destroying... [id=sgrule-3703823969]
-module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Destroying... [id=sgrule-87338569]
-module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Destroying... [id=sgrule-2050117020]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Destroying... [id=sgrule-3030908039]
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Destroying... [id=sgrule-4194758400]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Destroying... [id=sgrule-1761352228]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Destroying... [id=sgrule-1867341966]
 module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Destruction complete after 1s
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 00m20s elapsed]
-module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Destruction complete after 2s
+aws_db_instance.mysql: Still destroying... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU, 00m20s elapsed]
 module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Destruction complete after 2s
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Destruction complete after 2s
 module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Destruction complete after 2s
-module.servidor_estatico.aws_instance.this: Still destroying... [id=i-037e9642ea664cad0, 00m20s elapsed]
-module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-0da0fcd176e137963, 00m20s elapsed]
-module.servidor_backend[2].aws_instance.this: Still destroying... [id=i-039500035b7243757, 00m20s elapsed]
-module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-0903871004f8e904c, 00m20s elapsed]
+module.servidor_estatico.aws_instance.this: Still destroying... [id=i-0676eec9602dd7a59, 00m20s elapsed]
+module.servidor_backend[2].aws_instance.this: Still destroying... [id=i-084938ad75443b9e9, 00m20s elapsed]
+module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-073fa9d5f0e41baba, 00m20s elapsed]
+module.servidor_backend[1].aws_instance.this: Still destroying... [id=i-091bb67ebc871d14a, 00m20s elapsed]
+module.servidor_backend[0].aws_instance.this: Destruction complete after 21s
 module.servidor_backend[1].aws_instance.this: Destruction complete after 21s
-module.servidor_backend[2].aws_instance.this: Destruction complete after 21s
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 00m20s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 00m30s elapsed]
-module.servidor_estatico.aws_instance.this: Still destroying... [id=i-037e9642ea664cad0, 00m30s elapsed]
-module.servidor_backend[0].aws_instance.this: Still destroying... [id=i-0903871004f8e904c, 00m30s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0363000d281e7cfe6, 00m20s elapsed]
+aws_db_instance.mysql: Still destroying... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU, 00m30s elapsed]
+module.servidor_estatico.aws_instance.this: Still destroying... [id=i-0676eec9602dd7a59, 00m30s elapsed]
+module.servidor_backend[2].aws_instance.this: Still destroying... [id=i-084938ad75443b9e9, 00m30s elapsed]
 module.servidor_estatico.aws_instance.this: Destruction complete after 31s
-module.static_web_sg.aws_security_group.this: Destroying... [id=sg-0ccb4243a4143c561]
-module.servidor_backend[0].aws_instance.this: Destruction complete after 31s
+module.static_web_sg.aws_security_group.this: Destroying... [id=sg-0d8b5daf723d7af60]
+module.servidor_backend[2].aws_instance.this: Destruction complete after 31s
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0363000d281e7cfe6, 00m31s elapsed]
 module.static_web_sg.aws_security_group.this: Destruction complete after 1s
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 00m30s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 00m40s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 00m40s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 00m50s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 00m50s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 01m00s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 01m00s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 01m10s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 01m10s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 01m20s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-02276e36dd2911bd5, 01m20s elapsed]
-module.vpc.aws_internet_gateway.this[0]: Destruction complete after 1m22s
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 01m30s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 01m40s elapsed]
-aws_db_instance.mysql: Still destroying... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI, 01m50s elapsed]
-aws_db_instance.mysql: Destruction complete after 1m52s
-module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-017cdcaea79d04de8]
-module.rds_sg.aws_security_group.this: Destroying... [id=sg-0d568da9f236af00d]
-aws_db_subnet_group.rds_datos[0]: Destroying... [id=duoc-caro-flefil-dev-rds-datos-sng]
-module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-0ce9ad9d27de2e50f]
-random_id.snapshot_suffix: Destroying... [id=LP1-3g]
-random_password.db_password: Destroying... [id=none]
-random_id.snapshot_suffix: Destruction complete after 0s
-random_password.db_password: Destruction complete after 0s
-aws_db_subnet_group.rds_datos[0]: Destruction complete after 1s
-module.vpc.aws_subnet.database[0]: Destroying... [id=subnet-00aac6e608ca18d2a]
-module.vpc.aws_subnet.database[1]: Destroying... [id=subnet-05630c0f24f5bc2d6]
-module.vpc.aws_subnet.public[1]: Destruction complete after 1s
-module.rds_sg.aws_security_group.this: Destruction complete after 2s
-module.backend_sg.aws_security_group.this: Destroying... [id=sg-0795becab2bb72b52]
-module.vpc.aws_subnet.database[0]: Destruction complete after 1s
-module.vpc.aws_subnet.public[0]: Destruction complete after 2s
-module.vpc.aws_subnet.database[1]: Destruction complete after 1s
-module.backend_sg.aws_security_group.this: Destruction complete after 1s
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Destroying... [id=sg-0dbe0183cae219401]
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Destroying... [id=sg-09aec26b325b26c2e]
-module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Destruction complete after 1s
-module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Destruction complete after 1s
-module.vpc.aws_vpc.this[0]: Destroying... [id=vpc-0a5289715aaef7201]
-module.vpc.aws_vpc.this[0]: Destruction complete after 0s
-
-Destroy complete! Resources: 52 destroyed.
-
-=== Verificación de State Vacío en Backend Remoto S3 ===
+aws_db_instance.mysql: Still destroying... [id=db-MS3B4WYBS3LTPX7HOIZ2PX2JHU, 00m40s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-0363000d281e7cfe6, 00m41s elapsed]

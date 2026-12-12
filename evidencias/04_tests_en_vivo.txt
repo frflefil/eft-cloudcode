@@ -1,6 +1,6 @@
-=== PRUEBAS EN VIVO EFT — 2026-12-12T16:46:16-03:00 ===
-ALB Web Estático : http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com
-ALB Backends API : http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com
+=== PRUEBAS EN VIVO EFT — 2026-12-12T19:34:38-03:00 ===
+ALB Web Estático : http://duoc-caro-flefil-dev-web-2139265999.us-east-1.elb.amazonaws.com
+ALB Backends API : http://duoc-caro-flefil-dev-api-1802301797.us-east-1.elb.amazonaws.com
 Bucket S3 Assets : duoc-caro-flefil-assets-897457304579
 Bucket S3 State  : duoc-caro-flefil-tfstate-897457304579
 RDS Endpoint     : duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com:3306
@@ -24,16 +24,16 @@ RDS Endpoint     : duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazona
     <h1>Sitio Web Estático Corporativo</h1>
 
 --- [2] Balanceo Round-Robin Backends Docker (6 peticiones) ---
-Petición #1 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #2 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #1 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #2 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 Petición #3 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 Petición #4 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 Petición #5 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
-Petición #6 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #6 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
 
 --- [3] Objetos en Bucket S3 de Assets (duoc-caro-flefil-assets-897457304579) ---
-2026-12-12 16:44:50         88 assets/dev-banner.txt
-2026-12-12 16:44:50        245 manifests/dev-platform.json
+2026-12-12 18:04:35         88 assets/dev-banner.txt
+2026-12-12 19:10:23        245 manifests/dev-platform.json
 --- Contenido de manifests/dev-platform.json ---
 {
   "azs": [
@@ -54,8 +54,8 @@ Petición #6 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"pre
 }
 
 --- [4] Archivo terraform.tfstate en Backend Remoto S3 (duoc-caro-flefil-tfstate-897457304579) ---
-2026-12-12 16:45:29     180696 terraform.tfstate
+2026-12-12 19:31:32     182507 terraform.tfstate
 
 --- [5] Conectividad TCP y Handshake RDS MySQL (duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com:3306) ---
-Connection to duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com (18.208.93.141) 3306 port [tcp/mysql] succeeded!
+Connection to duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com (54.88.41.200) 3306 port [tcp/mysql] succeeded!
 Handshake MySQL exitoso -> Versión detectada en RDS: 8.0.46-eol-2-rds.20260908
