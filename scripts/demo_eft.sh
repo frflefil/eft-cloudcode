@@ -144,8 +144,8 @@ phase_bootstrap() {
   assets_bucket="duoc-caro-flefil-assets-${account_id}"
 
   evidence_box "FASE 1 — Bootstrap y Backend S3 (IE2.3.1)" \
-    "AWS S3 State Bucket : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&tab=properties" \
-    "AWS S3 Assets Bucket: https://s3.console.aws.amazon.com/s3/buckets/${assets_bucket}?region=${AWS_REGION_UI}&tab=properties" \
+    "AWS S3 State Bucket : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&tab=properties" \
+    "AWS S3 Assets Bucket: https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${assets_bucket}?region=${AWS_REGION_UI}&tab=properties" \
     "GitHub backend.tf   : ${REPO_URL}/blob/main/backend.tf" \
     "GitHub bootstrap.sh : ${REPO_URL}/blob/main/scripts/bootstrap_backend.sh" \
     "Evidencia local     : evidencias/01_bootstrap_backend.txt"
@@ -199,7 +199,7 @@ phase_apply() {
     "Web Estático (ALB)  : ${web_url}" \
     "Backends API (ALB)  : ${api_url}" \
     "RDS Endpoint        : ${rds_endpoint}" \
-    "AWS S3 tfstate real : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+    "AWS S3 tfstate real : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
     "AWS Consola VPC     : https://${AWS_REGION_UI}.console.aws.amazon.com/vpcconsole/home?region=${AWS_REGION_UI}#vpcs:" \
     "AWS Consola EC2     : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
     "GitHub módulos      : ${REPO_URL}/blob/main/network.tf | ${REPO_URL}/tree/main/modules" \
@@ -292,8 +292,8 @@ PYEOF
     "Navegador API Docker: ${api_url}  (recargar F5 para ver round-robin)" \
     "Navegador API Health: ${api_url}/health.json" \
     "AWS Target Groups   : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#TargetGroups:" \
-    "AWS S3 Assets       : https://s3.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}&prefix=manifests/" \
-    "AWS S3 State        : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+    "AWS S3 Assets       : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}&prefix=manifests/" \
+    "AWS S3 State        : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
     "AWS RDS MySQL       : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:" \
     "GitHub data.tf      : ${REPO_URL}/blob/main/data.tf | ${REPO_URL}/blob/main/storage.tf" \
     "Evidencia local     : evidencias/04_tests_en_vivo.txt"
@@ -459,8 +459,8 @@ write_final_summary() {
 - **Endpoint RDS MySQL 8.0:** \`${rds_endpoint}\`
 
 ## Enlaces Directos a Consola AWS
-- **S3 Backend Remoto (\`terraform.tfstate\`):** https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/
-- **S3 Assets (\`manifests/\` y \`assets/\`):** https://s3.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}
+- **S3 Backend Remoto (\`terraform.tfstate\`):** https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/
+- **S3 Assets (\`manifests/\` y \`assets/\`):** https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}
 - **VPC y Subredes:** https://${AWS_REGION_UI}.console.aws.amazon.com/vpcconsole/home?region=${AWS_REGION_UI}#vpcs:
 - **Instancias EC2 (4 activas tras Ítem II):** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:
 - **Load Balancers:** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#LoadBalancers:
@@ -482,8 +482,8 @@ EOF
   evidence_box "RESUMEN CONSOLIDADO DE EVIDENCIAS (INFRAESTRUCTURA ACTIVA)" \
     "Sitio Web Estático  : ${web_url}" \
     "Backends Docker (x3): ${api_url}" \
-    "AWS S3 tfstate      : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
-    "AWS S3 Assets       : https://s3.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}" \
+    "AWS S3 tfstate      : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+    "AWS S3 Assets       : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}" \
     "AWS EC2 / ALBs      : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
     "AWS RDS MySQL       : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:" \
     "GitHub Repositorio  : ${REPO_URL}" \
@@ -513,7 +513,7 @@ phase_destroy() {
     evidence_box "FASE 8 — Desmantelamiento Completo (IL2.1.2)" \
       "AWS EC2 (sin activos): https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
       "AWS RDS (eliminado)  : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:" \
-      "AWS S3 State vacío   : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+      "AWS S3 State vacío   : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
       "Evidencia local      : evidencias/08_terraform_destroy.txt"
   else
     fail "Aún quedan ${remaining} recursos en el state."
