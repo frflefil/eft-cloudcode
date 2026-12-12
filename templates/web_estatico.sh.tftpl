@@ -1,0 +1,47 @@
+#!/bin/bash
+set -e
+apt-get update -y
+apt-get install -y nginx
+
+systemctl start nginx
+systemctl enable nginx
+
+cat << 'HTML' > /var/www/html/index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EFT AUY1103 - Ambiente ${ambiente_upper}</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 40px; }
+    .card { background: #1e293b; max-width: 760px; margin: 0 auto; padding: 32px; border-radius: 14px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #0284c7; color: #ffffff; padding: 8px 18px; border-radius: 999px; font-weight: bold; font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 16px; }
+    h1 { color: #38bdf8; margin-top: 0; }
+    p { font-size: 1.1rem; line-height: 1.6; }
+    .highlight { color: #4ade80; font-weight: bold; }
+    .meta { background: #0f172a; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 0.95rem; color: #cbd5e1; margin-top: 20px; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">EFT — AMBIENTE: ${ambiente_upper}</div>
+    <h1>Sitio Web Estático Corporativo</h1>
+    <p>Responsables: <span class="highlight">${integrantes}</span></p>
+    <p>Prefijo Estandarizado: <span class="highlight">${prefijo}</span></p>
+    <p>Asignatura: <span class="highlight">${asignatura}</span></p>
+    <div class="meta">
+      <div><strong>Región AWS:</strong> ${aws_region}</div>
+      <div><strong>VPC CIDR:</strong> ${vpc_cidr}</div>
+      <div><strong>Zonas Activas:</strong> ${zonas}</div>
+      <div><strong>Tipo Instancia EC2:</strong> ${tipo_instancia}</div>
+      <div><strong>Bucket Assets S3:</strong> ${s3_bucket_name}</div>
+      <div><strong>Banner Institucional:</strong> ${banner_institucional}</div>
+    </div>
+  </div>
+</body>
+</html>
+HTML
+
+cat << 'JSON' > /var/www/html/status.json
+${status_json}
+JSON

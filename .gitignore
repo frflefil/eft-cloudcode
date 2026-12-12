@@ -1,0 +1,30 @@
+# Directorios locales y estado de Terraform (el state vive en el backend remoto S3)
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Archivos de planes binarios y logs de debugging temporales
+*.tfplan
+tfplan
+tf_debug.log
+
+# Credenciales y archivos sensibles (NUNCA versionar)
+credentials
+*.pem
+*.key
+.env
+secret.auto.tfvars
+*.secret.tfvars
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

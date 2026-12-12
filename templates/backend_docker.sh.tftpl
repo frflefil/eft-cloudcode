@@ -1,0 +1,50 @@
+#!/bin/bash
+set -e
+apt-get update -y
+apt-get install -y docker.io
+
+systemctl start docker
+systemctl enable docker
+
+mkdir -p /opt/backend
+cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+FROM nginx:alpine
+RUN apk add --no-cache bash
+COPY index.html /usr/share/nginx/html/index.html
+COPY health.json /usr/share/nginx/html/health.json
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+DOCKERFILE
+
+cat << 'HTML' > /opt/backend/index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Backend Docker #${backend_numero} - ${ambiente_upper}</title>
+  <style>
+    body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+    .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+    h2 { color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Nodo Backend Docker #${backend_numero} de ${total_backends}</h2>
+    <p><strong>Ambiente:</strong> ${ambiente_upper}</p>
+    <p><strong>Región AWS:</strong> ${aws_region}</p>
+    <p><strong>Instancia EC2:</strong> ${tipo_instancia}</p>
+    <p><strong>Prefijo:</strong> ${prefijo}</p>
+    <p><strong>Responsables:</strong> ${integrantes}</p>
+    <p><strong>Subred Asignada:</strong> ${subred_id}</p>
+  </div>
+</body>
+</html>
+HTML
+
+cat << 'JSON' > /opt/backend/health.json
+${health_json}
+JSON
+
+docker build -t backend-service:latest /opt/backend
+docker run -d -p 80:80 --name backend-replica-${backend_numero} --restart always backend-service:latest
