@@ -1,0 +1,116 @@
+=== [1] Evaluación Interactiva de Funciones Internas en terraform console ===
+{
+  "gateway_subred_primaria" = "10.40.1.1"
+  "mapa_az_subred_publica" = {
+    "us-east-1a" = "10.40.1.0/24"
+    "us-east-1b" = "10.40.2.0/24"
+  }
+  "mascara_red_vpc" = "255.255.0.0"
+  "prefijo" = "duoc-caro-flefil-dev"
+  "reglas_ec2_filtradas" = [
+    "ssh-admin-operador:22",
+    "http-healthcheck-interno:80",
+  ]
+  "subredes_datos" = tolist([
+    "10.40.21.0/24",
+    "10.40.22.0/24",
+  ])
+  "subredes_publicas" = [
+    "10.40.1.0/24",
+    "10.40.2.0/24",
+  ]
+}
+
+=== [2] Prueba Defensiva 1: Ambiente inválido (atrapado por validation) ===
+data.http.mi_ip: Reading...
+data.http.mi_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on variables.tf line 16:
+  16: variable "environment" {
+    ├────────────────
+    │ var.environment is "invalido"
+
+El ambiente (environment) debe ser estrictamente uno de: 'dev', 'qa',
+'staging' o 'prod'.
+
+This was checked by the validation rule at variables.tf:21,3-13.
+
+=== [3] Prueba Defensiva 2: CIDR /24 incompatible con cidrsubnet(..., 8, ...) ===
+data.http.mi_ip: Reading...
+data.http.mi_ip: Read complete after 0s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_region.current: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_caller_identity.current: Read complete after 1s [id=897457304579]
+data.aws_s3_bucket.assets: Reading...
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_s3_bucket.assets: Read complete after 0s [id=duoc-caro-flefil-assets-897457304579]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on variables.tf line 70:
+  70: variable "vpc_cidr" {
+    ├────────────────
+    │ var.vpc_cidr is "10.40.1.0/24"
+
+El parámetro 'vpc_cidr' debe ser un bloque CIDR IPv4 válido con prefijo igual
+o menor a /20.
+
+This was checked by the validation rule at variables.tf:75,3-13.
+
+=== [4] Prueba Defensiva 3: Precondición de prod prohibiendo t3.micro ===
+
+  on modules/servidor/main.tf line 35, in resource "aws_instance" "this":
+  35:       condition     = lower(var.environment) != "prod" || var.instance_type != "t3.micro"
+    ├────────────────
+    │ var.environment is "prod"
+    │ var.instance_type is "t3.micro"
+
+Precondición fallida: El ambiente de producción ('prod') exige instancias de
+mayor capacidad (ej. t3.small) y prohíbe el uso de t3.micro.
+
+Error: Resource precondition failed
+
+  on modules/servidor/main.tf line 35, in resource "aws_instance" "this":
+  35:       condition     = lower(var.environment) != "prod" || var.instance_type != "t3.micro"
+    ├────────────────
+    │ var.environment is "prod"
+    │ var.instance_type is "t3.micro"
+
+Precondición fallida: El ambiente de producción ('prod') exige instancias de
+mayor capacidad (ej. t3.small) y prohíbe el uso de t3.micro.
+
+=== [5] Captura de Traza Estructurada con TF_LOG=INFO ===
+Success! The configuration is valid.
+
+2026-12-12T16:53:27.028-0300 [INFO]  Terraform version: 1.17.2
+2026-12-12T16:53:27.028-0300 [INFO]  Go runtime version: go1.26.10
+2026-12-12T16:53:27.028-0300 [INFO]  CLI args: []string{"terraform", "validate", "-no-color"}
+2026-12-12T16:53:27.028-0300 [INFO]  CLI command args: []string{"validate", "-no-color"}
+2026-12-12T16:53:29.794-0300 [INFO]  provider: configuring client automatic mTLS
+2026-12-12T16:53:31.560-0300 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.75.0/linux_amd64/terraform-provider-aws_v6.75.0_x5 id=76296
+2026-12-12T16:53:31.561-0300 [INFO]  provider: configuring client automatic mTLS
+2026-12-12T16:53:31.571-0300 [INFO]  provider.terraform-provider-http_v3.6.3_x5: configuring server automatic mTLS: timestamp=2026-12-12T16:53:31.571-0300
+2026-12-12T16:53:31.600-0300 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/http/3.6.3/linux_amd64/terraform-provider-http_v3.6.3_x5 id=76317
+2026-12-12T16:53:31.600-0300 [INFO]  provider: configuring client automatic mTLS
+2026-12-12T16:53:31.612-0300 [INFO]  provider.terraform-provider-random_v3.9.1_x5: configuring server automatic mTLS: timestamp=2026-12-12T16:53:31.612-0300
+2026-12-12T16:53:31.641-0300 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/random/3.9.1/linux_amd64/terraform-provider-random_v3.9.1_x5 id=76329
+2026-12-12T16:53:31.716-0300 [INFO]  provider: configuring client automatic mTLS
+2026-12-12T16:53:31.731-0300 [INFO]  provider.terraform-provider-random_v3.9.1_x5: configuring server automatic mTLS: timestamp=2026-12-12T16:53:31.731-0300
+2026-12-12T16:53:31.758-0300 [INFO]  provider: configuring client automatic mTLS
+2026-12-12T16:53:31.771-0300 [INFO]  provider.terraform-provider-http_v3.6.3_x5: configuring server automatic mTLS: timestamp=2026-12-12T16:53:31.771-0300
+2026-12-12T16:53:31.797-0300 [INFO]  provider: configuring client automatic mTLS
+2026-12-12T16:53:32.112-0300 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/http/3.6.3/linux_amd64/terraform-provider-http_v3.6.3_x5 id=76361
+2026-12-12T16:53:32.113-0300 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/random/3.9.1/linux_amd64/terraform-provider-random_v3.9.1_x5 id=76348
+2026-12-12T16:53:32.344-0300 [INFO]  provider: plugin process exited: plugin=.terraform/providers/registry.terraform.io/hashicorp/aws/6.75.0/linux_amd64/terraform-provider-aws_v6.75.0_x5 id=76375

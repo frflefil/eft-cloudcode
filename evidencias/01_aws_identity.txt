@@ -1,0 +1,5 @@
+{
+    "UserId": "AROA5B5E7WQBWXTEIHQ3T:user4133673=fr.flefil@duocuc.cl",
+    "Account": "897457304579",
+    "Arn": "arn:aws:sts::897457304579:assumed-role/voclabs/user4133673=fr.flefil@duocuc.cl"
+}

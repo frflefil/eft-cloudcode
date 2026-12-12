@@ -27,7 +27,7 @@ locals {
 
   # Nombre globalmente único para el bucket S3 de assets (usando account_id desde data source)
   nombre_bucket_assets = lower(
-    format("%s-assets-%s", local.prefijo, data.aws_caller_identity.current.account_id)
+    format("%s-%s-assets-%s", local.empresa_normalizada, local.proyecto_normalizado, data.aws_caller_identity.current.account_id)
   )
 
   ambiente_upper          = upper(local.ambiente_normalizado)

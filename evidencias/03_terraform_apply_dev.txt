@@ -1,0 +1,123 @@
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Creating...
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Creating...
+aws_s3_object.banner_institucional: Creating...
+aws_s3_object.platform_manifest: Creating...
+aws_s3_object.platform_manifest: Creation complete after 1s [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+aws_s3_object.banner_institucional: Creation complete after 1s [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Creation complete after 3s [id=sg-0dbe0183cae219401]
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Creation complete after 3s [id=sg-09aec26b325b26c2e]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Creating...
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Creating...
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creating...
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creating...
+module.static_web_sg.aws_security_group.this: Modifying... [id=sg-0ccb4243a4143c561]
+module.backend_sg.aws_security_group.this: Modifying... [id=sg-0795becab2bb72b52]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Creation complete after 2s [id=sgrule-2050117020]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Creation complete after 2s [id=sgrule-3703823969]
+module.backend_sg.aws_security_group.this: Modifications complete after 2s [id=sg-0795becab2bb72b52]
+module.static_web_sg.aws_security_group.this: Modifications complete after 2s [id=sg-0ccb4243a4143c561]
+module.servidor_estatico.aws_instance.this: Creating...
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creation complete after 2s [id=sgrule-687756607]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Creation complete after 2s [id=sgrule-87338569]
+aws_lb.this["api"]: Modifying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
+aws_lb.this["web"]: Modifying... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
+module.servidor_estatico.aws_instance.this: Still creating... [00m10s elapsed]
+aws_lb.this["web"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m10s elapsed]
+aws_lb.this["api"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m10s elapsed]
+module.servidor_estatico.aws_instance.this: Creation complete after 14s [id=i-037e9642ea664cad0]
+aws_lb_target_group_attachment.static_attachment: Creating...
+aws_lb_target_group_attachment.static_attachment: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
+aws_lb.this["api"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m20s elapsed]
+aws_lb.this["web"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m20s elapsed]
+aws_lb.this["web"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-web/d13cb4d33357d836, 00m30s elapsed]
+aws_lb.this["api"]: Still modifying... [id=arn:aws:elasticloadbalancing:us-east-1:...c-caro-flefil-dev-api/ca64dcf9cc66d442, 00m30s elapsed]
+aws_lb.this["api"]: Modifications complete after 32s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
+aws_lb.this["web"]: Modifications complete after 33s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
+module.alb_sg["web"].aws_security_group.this[0]: Destroying... [id=sg-00f36b5a83e3ab171]
+module.alb_sg["api"].aws_security_group.this[0]: Destroying... [id=sg-09e877a6a3a24aa5a]
+module.alb_sg["web"].aws_security_group.this[0]: Destruction complete after 1s
+module.alb_sg["api"].aws_security_group.this[0]: Destruction complete after 1s
+
+Apply complete! Resources: 10 added, 4 changed, 2 destroyed.
+
+Outputs:
+
+alb_backends_api_url = "http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com"
+alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com"
+backends_docker_ids = [
+  "i-0903871004f8e904c",
+  "i-0da0fcd176e137963",
+]
+cuenta_aws_y_region = {
+  "account_id" = "897457304579"
+  "ami_ubuntu" = "ami-0a084a1652a5603a3"
+  "region" = "us-east-1"
+}
+etiquetas_comunes = {
+  "Asignatura" = "AUY1103-IaC-I"
+  "Empresa" = "duoc"
+  "Environment" = "DEV"
+  "ManagedBy" = "Terraform"
+  "Owner" = "Francisco Flefil - Javier Caro"
+  "Prefijo" = "duoc-caro-flefil-dev"
+  "Project" = "caro-flefil"
+  "Region" = "us-east-1"
+  "Tier" = "Desarrollo y Pruebas"
+}
+nat_gateway_estado = "NAT deshabilitado en dev"
+prefijo_estandarizado = "duoc-caro-flefil-dev"
+rds_endpoint = "duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com:3306"
+rds_password = <sensitive>
+regla_administracion_ssh_estado = "Regla SSH (puerto 22) HABILITADA en DEV para 190.21.86.131/32"
+resumen_parametrizacion_ambiente = {
+  "ambiente" = "DEV"
+  "ambientes_soportados" = [
+    "dev",
+    "prod",
+    "qa",
+    "staging",
+  ]
+  "cantidad_backends" = 2
+  "clase_instancia_rds" = "db.t3.micro"
+  "rds_deletion_protection" = false
+  "rds_multi_az" = false
+  "rds_retencion_backups" = 1
+  "rds_skip_final_snapshot" = true
+  "reglas_ec2_activas" = [
+    "ssh-admin-operador",
+    "http-healthcheck-interno",
+  ]
+  "s3_versioning_activo" = false
+  "subredes_datos" = tolist([
+    "10.40.21.0/24",
+    "10.40.22.0/24",
+  ])
+  "subredes_privadas" = [
+    "10.40.11.0/24",
+    "10.40.12.0/24",
+  ]
+  "subredes_publicas" = [
+    "10.40.1.0/24",
+    "10.40.2.0/24",
+  ]
+  "tipo_instancia_ec2" = "t3.micro"
+  "zonas_disponibilidad" = tolist([
+    "us-east-1a",
+    "us-east-1b",
+  ])
+}
+s3_assets_bucket = {
+  "banner_key" = "assets/dev-banner.txt"
+  "bucket_arn" = "arn:aws:s3:::duoc-caro-flefil-assets-897457304579"
+  "bucket_name" = "duoc-caro-flefil-assets-897457304579"
+  "manifest_key" = "manifests/dev-platform.json"
+}
+security_groups_ids = {
+  "alb_api" = "sg-0dbe0183cae219401"
+  "alb_web" = "sg-09aec26b325b26c2e"
+  "backend" = "sg-0795becab2bb72b52"
+  "rds" = "sg-0d568da9f236af00d"
+  "static_web" = "sg-0ccb4243a4143c561"
+}
+servidor_estatico_id = "i-037e9642ea664cad0"
+subredes_datos_estado = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng"

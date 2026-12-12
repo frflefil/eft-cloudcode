@@ -1,0 +1,61 @@
+=== PRUEBAS EN VIVO EFT — 2026-12-12T16:46:16-03:00 ===
+ALB Web Estático : http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com
+ALB Backends API : http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com
+Bucket S3 Assets : duoc-caro-flefil-assets-897457304579
+Bucket S3 State  : duoc-caro-flefil-tfstate-897457304579
+RDS Endpoint     : duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com:3306
+
+--- [1] Respuesta ALB Sitio Estático (/status.json) ---
+{
+  "az_count": 2,
+  "environment": "DEV",
+  "instance_type": "t3.micro",
+  "owners": [
+    "francisco flefil",
+    "javier caro"
+  ],
+  "prefix": "duoc-caro-flefil-dev",
+  "region": "us-east-1",
+  "s3_bucket": "duoc-caro-flefil-assets-897457304579"
+}
+--- [1b] Título HTML Sitio Estático (/) ---
+  <title>EFT AUY1103 - Ambiente DEV</title>
+    <div class="badge">EFT — AMBIENTE: DEV</div>
+    <h1>Sitio Web Estático Corporativo</h1>
+
+--- [2] Balanceo Round-Robin Backends Docker (6 peticiones) ---
+Petición #1 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #2 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #3 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #4 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #5 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #6 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+
+--- [3] Objetos en Bucket S3 de Assets (duoc-caro-flefil-assets-897457304579) ---
+2026-12-12 16:44:50         88 assets/dev-banner.txt
+2026-12-12 16:44:50        245 manifests/dev-platform.json
+--- Contenido de manifests/dev-platform.json ---
+{
+  "azs": [
+    "us-east-1a",
+    "us-east-1b"
+  ],
+  "backends": 2,
+  "environment": "DEV",
+  "instance_type": "t3.micro",
+  "owners": [
+    "francisco flefil",
+    "javier caro"
+  ],
+  "project": "duoc-caro-flefil-dev",
+  "rds_class": "db.t3.micro",
+  "region": "us-east-1",
+  "vpc_cidr": "10.40.0.0/16"
+}
+
+--- [4] Archivo terraform.tfstate en Backend Remoto S3 (duoc-caro-flefil-tfstate-897457304579) ---
+2026-12-12 16:45:29     180696 terraform.tfstate
+
+--- [5] Conectividad TCP y Handshake RDS MySQL (duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com:3306) ---
+Connection to duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com (18.208.93.141) 3306 port [tcp/mysql] succeeded!
+Handshake MySQL exitoso -> Versión detectada en RDS: 8.0.46-eol-2-rds.20260908

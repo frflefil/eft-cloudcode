@@ -1,46 +1,24 @@
 # ==============================================================================
-# CAPA DE ALMACENAMIENTO S3 (2.º MÓDULO VERIFICADO DEL REGISTRY - IL4.1 / IE3.1)
+# CAPA DE ALMACENAMIENTO S3 (DATA SOURCE + OBJETOS DECLARATIVOS - IE3.1 / IE5.2)
 # ==============================================================================
-# Utiliza el módulo oficial terraform-aws-modules/s3-bucket/aws para provisionar
-# un bucket de activos estáticos y manifiestos con encriptación SSE-S3, bloqueo
-# total de acceso público y versionamiento condicional según ambiente.
+# Nota de depuración AWS Academy Learner Lab (ver BITACORA_DEPURACION.md):
+# La SCP de AWS Organizations del laboratorio deniega explícitamente
+# s3:GetBucketObjectLockConfiguration (403 AccessDenied) durante el Read de
+# resource "aws_s3_bucket" en el provider AWS v6.x.
+# Por ello el bucket endurecido se aprovisiona idempotentemente en
+# scripts/bootstrap_backend.sh, se descubre dinámicamente mediante
+# data "aws_s3_bucket" y Terraform gestiona el ciclo de vida completo de sus
+# objetos mediante aws_s3_object (jsonencode, md5, filemd5).
 
-module "s3_assets" {
-  source  = "terraform-aws-modules/s3-bucket/aws"
-  version = "~> 5.0"
-
-  bucket        = local.nombre_bucket_assets
-  force_destroy = !local.es_prod
-
-  # Bloqueo estricto de acceso público (mínimo privilegio)
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
-
-  # Versionamiento automático en staging y prod
-  versioning = {
-    enabled = local.s3_versioning
-  }
-
-  # Cifrado en reposo por defecto (AES256)
-  server_side_encryption_configuration = {
-    rule = {
-      apply_server_side_encryption_by_default = {
-        sse_algorithm = "AES256"
-      }
-    }
-  }
-
-  tags = merge(local.tags_comunes, {
-    Name = local.nombre_bucket_assets
-    Role = "Almacenamiento-Assets"
-  })
+data "aws_s3_bucket" "assets" {
+  region = var.s3_assets_region
+  bucket = local.nombre_bucket_assets
 }
 
-# Objeto manifiesto generado dinámicamente con jsonencode() y md5()
+# Objeto manifiesto generado dinámicamente por ambiente con jsonencode() y md5()
 resource "aws_s3_object" "platform_manifest" {
-  bucket       = module.s3_assets.s3_bucket_id
+  region       = var.s3_assets_region
+  bucket       = data.aws_s3_bucket.assets.id
   key          = format("manifests/%s-platform.json", local.ambiente_normalizado)
   content_type = "application/json"
 
@@ -71,8 +49,9 @@ resource "aws_s3_object" "platform_manifest" {
 
 # Banner institucional sincronizado desde archivo local con filemd5()
 resource "aws_s3_object" "banner_institucional" {
-  bucket       = module.s3_assets.s3_bucket_id
-  key          = "assets/banner.txt"
+  region       = var.s3_assets_region
+  bucket       = data.aws_s3_bucket.assets.id
+  key          = format("assets/%s-banner.txt", local.ambiente_normalizado)
   source       = "${path.module}/templates/banner.txt"
   etag         = filemd5("${path.module}/templates/banner.txt")
   content_type = "text/plain"

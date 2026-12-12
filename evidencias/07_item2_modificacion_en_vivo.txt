@@ -1,0 +1,1201 @@
+=== [1] Plan de Modificación en Caliente (cantidad_backends_override=3 + politicas_seguridad_extra) ===
+random_id.snapshot_suffix: Refreshing state... [id=LP1-3g]
+random_password.db_password: Refreshing state... [id=none]
+data.http.mi_ip: Reading...
+data.http.mi_ip: Read complete after 0s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a5289715aaef7201]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_caller_identity.current: Read complete after 0s [id=897457304579]
+data.aws_s3_bucket.assets: Reading...
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_s3_bucket.assets: Read complete after 0s [id=duoc-caro-flefil-assets-897457304579]
+aws_s3_object.banner_institucional: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
+aws_s3_object.platform_manifest: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-028bad11067011e91]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0e1fa950c82a57009]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-018975c18b83e5af1]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-02f9fbf9c8ab6a24a]
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0dbe0183cae219401]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0ce9ad9d27de2e50f]
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-09aec26b325b26c2e]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-017cdcaea79d04de8]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0a84544da94ddb19b]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-0a453ee54c1e94e4d]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-039cb3e8843324ef2]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0144e118b28a33e6f]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-05630c0f24f5bc2d6]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-00aac6e608ca18d2a]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09be8a5a0bf2a36f8]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-02276e36dd2911bd5]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-02da83317e63ecf94]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0b9c26142c5e0d74c]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-2050117020]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3703823969]
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-687756607]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-87338569]
+module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0ccb4243a4143c561]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-0795becab2bb72b52]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0c6ce2e22319b22b7]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0940f1d389592508a]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-039cb3e8843324ef21080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b3f39be121a08f8e]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-06bc932cdf304923e]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09be8a5a0bf2a36f81080289494]
+aws_db_subnet_group.rds_datos[0]: Refreshing state... [id=duoc-caro-flefil-dev-rds-datos-sng]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-0d568da9f236af00d]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-037e9642ea664cad0]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0903871004f8e904c]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-0da0fcd176e137963]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
+aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901]
+aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e]
+aws_db_instance.mysql: Refreshing state... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI]
+aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
+aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80]
+aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_lb_target_group_attachment.backend_attachment[2] will be created
+  + resource "aws_lb_target_group_attachment" "backend_attachment" {
+      + id               = (known after apply)
+      + port             = 80
+      + region           = "us-east-1"
+      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69"
+      + target_id        = (known after apply)
+    }
+
+  # aws_s3_object.platform_manifest will be updated in-place
+  ~ resource "aws_s3_object" "platform_manifest" {
+      ~ content                               = jsonencode(
+          ~ {
+              ~ backends      = 2 -> 3
+                # (8 unchanged attributes hidden)
+            }
+        )
+      ~ etag                                  = "b660a5efef3a5960c8dfc9a83c448920" -> "be5384ae847518344c5b545691d6decc"
+        id                                    = "duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json"
+        tags                                  = {}
+      ~ version_id                            = "LuSphutFquxHHoH01ydWJdjT.hHsXlLl" -> (known after apply)
+        # (27 unchanged attributes hidden)
+    }
+
+  # module.backend_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0795becab2bb72b52"
+      ~ ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "10.40.0.0/16",
+                ]
+              + description      = "Puerto telemetria interno parametrizado en Item II"
+              + from_port        = 8080
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 8080
+            },
+            # (3 unchanged elements hidden)
+        ]
+        name                   = "duoc-caro-flefil-dev-api-ec2-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-api-ec2-sg"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "Role"        = "API-EC2-SG"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.servidor_backend[0].aws_instance.this will be updated in-place
+  ~ resource "aws_instance" "this" {
+        id                                   = "i-0903871004f8e904c"
+      ~ public_dns                           = "ec2-34-207-167-192.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "34.207.167.192" -> (known after apply)
+        tags                                 = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-ec2-backend-1"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "ReplicaId"   = "1"
+            "Role"        = "Backend-Docker"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+      ~ user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #1 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+          -     <h2>Nodo Backend Docker #1 de 2</h2>
+          +     <h2>Nodo Backend Docker #1 de 3</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.1.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-1 --restart always backend-service:latest
+        EOT
+        # (38 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # module.servidor_backend[1].aws_instance.this will be updated in-place
+  ~ resource "aws_instance" "this" {
+        id                                   = "i-0da0fcd176e137963"
+      ~ public_dns                           = "ec2-54-227-89-209.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "54.227.89.209" -> (known after apply)
+        tags                                 = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-ec2-backend-2"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "ReplicaId"   = "2"
+            "Role"        = "Backend-Docker"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+      ~ user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #2 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+          -     <h2>Nodo Backend Docker #2 de 2</h2>
+          +     <h2>Nodo Backend Docker #2 de 3</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.2.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-2 --restart always backend-service:latest
+        EOT
+        # (38 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # module.servidor_backend[2].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = "ami-0a084a1652a5603a3"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-017cdcaea79d04de8"
+      + tags                                 = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-3"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "3"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-3"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "3"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #3 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+                <h2>Nodo Backend Docker #3 de 3</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.1.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-3 --restart always backend-service:latest
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-0795becab2bb72b52",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.static_web_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0ccb4243a4143c561"
+      ~ ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "10.40.0.0/16",
+                ]
+              + description      = "Puerto telemetria interno parametrizado en Item II"
+              + from_port        = 8080
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 8080
+            },
+            # (3 unchanged elements hidden)
+        ]
+        name                   = "duoc-caro-flefil-dev-web-ec2-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-web-ec2-sg"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "Role"        = "Web-EC2-SG"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+Plan: 2 to add, 5 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ backends_docker_ids              = [
+        # (1 unchanged element hidden)
+        "i-0da0fcd176e137963",
+      + (known after apply),
+    ]
+  ~ resumen_parametrizacion_ambiente = {
+      ~ cantidad_backends       = 2 -> 3
+      ~ reglas_ec2_activas      = [
+            # (1 unchanged element hidden)
+            "http-healthcheck-interno",
+          + "metrics-8080",
+        ]
+        # (13 unchanged attributes hidden)
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...
+
+=== [2] Aplicación de Mejora en Vivo ===
+data.http.mi_ip: Reading...
+random_id.snapshot_suffix: Refreshing state... [id=LP1-3g]
+random_password.db_password: Refreshing state... [id=none]
+data.http.mi_ip: Read complete after 1s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0a5289715aaef7201]
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_caller_identity.current: Read complete after 0s [id=897457304579]
+data.aws_s3_bucket.assets: Reading...
+data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]
+data.aws_s3_bucket.assets: Read complete after 1s [id=duoc-caro-flefil-assets-897457304579]
+aws_s3_object.platform_manifest: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+aws_s3_object.banner_institucional: Refreshing state... [id=duoc-caro-flefil-assets-897457304579/assets/dev-banner.txt]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-02f9fbf9c8ab6a24a]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-05630c0f24f5bc2d6]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-018975c18b83e5af1]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0e1fa950c82a57009]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-028bad11067011e91]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-039cb3e8843324ef2]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-00aac6e608ca18d2a]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-0a84544da94ddb19b]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-0ce9ad9d27de2e50f]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-017cdcaea79d04de8]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0144e118b28a33e6f]
+module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-0a453ee54c1e94e4d]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-09be8a5a0bf2a36f8]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-02276e36dd2911bd5]
+module.alb_sg["web"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-09aec26b325b26c2e]
+module.alb_sg["api"].aws_security_group.this_name_prefix[0]: Refreshing state... [id=sg-0dbe0183cae219401]
+aws_db_subnet_group.rds_datos[0]: Refreshing state... [id=duoc-caro-flefil-dev-rds-datos-sng]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-02da83317e63ecf94]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0b9c26142c5e0d74c]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0940f1d389592508a]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0c6ce2e22319b22b7]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b3f39be121a08f8e]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-06bc932cdf304923e]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-09be8a5a0bf2a36f81080289494]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-039cb3e8843324ef21080289494]
+module.alb_sg["web"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-3703823969]
+module.alb_sg["api"].aws_security_group_rule.egress_rules[0]: Refreshing state... [id=sgrule-2050117020]
+module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-87338569]
+module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0]: Refreshing state... [id=sgrule-687756607]
+module.backend_sg.aws_security_group.this: Refreshing state... [id=sg-0795becab2bb72b52]
+module.static_web_sg.aws_security_group.this: Refreshing state... [id=sg-0ccb4243a4143c561]
+module.rds_sg.aws_security_group.this: Refreshing state... [id=sg-0d568da9f236af00d]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0903871004f8e904c]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-0da0fcd176e137963]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-037e9642ea664cad0]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-web/d13cb4d33357d836]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:loadbalancer/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442]
+aws_db_instance.mysql: Refreshing state... [id=db-KWVL364LNAHQSLCKKAJ7GRPPFI]
+aws_lb_listener.http["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-web/d13cb4d33357d836/9ed9a50266192e3e]
+aws_lb_listener.http["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:listener/app/duoc-caro-flefil-dev-api/ca64dcf9cc66d442/8b1e5bf6b1215901]
+aws_lb_target_group_attachment.backend_attachment[0]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0903871004f8e904c,80]
+aws_lb_target_group_attachment.backend_attachment[1]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-0da0fcd176e137963,80]
+aws_lb_target_group_attachment.static_attachment: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-web-tg/fe98f755bdc52a27,i-037e9642ea664cad0,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_lb_target_group_attachment.backend_attachment[2] will be created
+  + resource "aws_lb_target_group_attachment" "backend_attachment" {
+      + id               = (known after apply)
+      + port             = 80
+      + region           = "us-east-1"
+      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69"
+      + target_id        = (known after apply)
+    }
+
+  # aws_s3_object.platform_manifest will be updated in-place
+  ~ resource "aws_s3_object" "platform_manifest" {
+      ~ content                               = jsonencode(
+          ~ {
+              ~ backends      = 2 -> 3
+                # (8 unchanged attributes hidden)
+            }
+        )
+      ~ etag                                  = "b660a5efef3a5960c8dfc9a83c448920" -> "be5384ae847518344c5b545691d6decc"
+        id                                    = "duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json"
+        tags                                  = {}
+      ~ version_id                            = "LuSphutFquxHHoH01ydWJdjT.hHsXlLl" -> (known after apply)
+        # (27 unchanged attributes hidden)
+    }
+
+  # module.backend_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0795becab2bb72b52"
+      ~ ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "10.40.0.0/16",
+                ]
+              + description      = "Puerto telemetria interno parametrizado en Item II"
+              + from_port        = 8080
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 8080
+            },
+            # (3 unchanged elements hidden)
+        ]
+        name                   = "duoc-caro-flefil-dev-api-ec2-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-api-ec2-sg"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "Role"        = "API-EC2-SG"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.servidor_backend[0].aws_instance.this will be updated in-place
+  ~ resource "aws_instance" "this" {
+        id                                   = "i-0903871004f8e904c"
+      ~ public_dns                           = "ec2-34-207-167-192.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "34.207.167.192" -> (known after apply)
+        tags                                 = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-ec2-backend-1"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "ReplicaId"   = "1"
+            "Role"        = "Backend-Docker"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+      ~ user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #1 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+          -     <h2>Nodo Backend Docker #1 de 2</h2>
+          +     <h2>Nodo Backend Docker #1 de 3</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.1.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-1 --restart always backend-service:latest
+        EOT
+        # (38 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # module.servidor_backend[1].aws_instance.this will be updated in-place
+  ~ resource "aws_instance" "this" {
+        id                                   = "i-0da0fcd176e137963"
+      ~ public_dns                           = "ec2-54-227-89-209.compute-1.amazonaws.com" -> (known after apply)
+      ~ public_ip                            = "54.227.89.209" -> (known after apply)
+        tags                                 = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-ec2-backend-2"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "ReplicaId"   = "2"
+            "Role"        = "Backend-Docker"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+      ~ user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #2 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+          -     <h2>Nodo Backend Docker #2 de 2</h2>
+          +     <h2>Nodo Backend Docker #2 de 3</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.2.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-2 --restart always backend-service:latest
+        EOT
+        # (38 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # module.servidor_backend[2].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = "ami-0a084a1652a5603a3"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-017cdcaea79d04de8"
+      + tags                                 = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-3"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "3"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-3"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "3"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #3 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+                <h2>Nodo Backend Docker #3 de 3</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.1.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-3 --restart always backend-service:latest
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-0795becab2bb72b52",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.static_web_sg.aws_security_group.this will be updated in-place
+  ~ resource "aws_security_group" "this" {
+        id                     = "sg-0ccb4243a4143c561"
+      ~ ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "10.40.0.0/16",
+                ]
+              + description      = "Puerto telemetria interno parametrizado en Item II"
+              + from_port        = 8080
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 8080
+            },
+            # (3 unchanged elements hidden)
+        ]
+        name                   = "duoc-caro-flefil-dev-web-ec2-sg"
+        tags                   = {
+            "Asignatura"  = "AUY1103-IaC-I"
+            "Empresa"     = "duoc"
+            "Environment" = "DEV"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "duoc-caro-flefil-dev-web-ec2-sg"
+            "Owner"       = "Francisco Flefil - Javier Caro"
+            "Prefijo"     = "duoc-caro-flefil-dev"
+            "Project"     = "caro-flefil"
+            "Region"      = "us-east-1"
+            "Role"        = "Web-EC2-SG"
+            "Tier"        = "Desarrollo y Pruebas"
+        }
+        # (9 unchanged attributes hidden)
+    }
+
+Plan: 2 to add, 5 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ backends_docker_ids              = [
+        # (1 unchanged element hidden)
+        "i-0da0fcd176e137963",
+      + (known after apply),
+    ]
+  ~ resumen_parametrizacion_ambiente = {
+      ~ cantidad_backends       = 2 -> 3
+      ~ reglas_ec2_activas      = [
+            # (1 unchanged element hidden)
+            "http-healthcheck-interno",
+          + "metrics-8080",
+        ]
+        # (13 unchanged attributes hidden)
+    }
+aws_s3_object.platform_manifest: Modifying... [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+module.backend_sg.aws_security_group.this: Modifying... [id=sg-0795becab2bb72b52]
+module.static_web_sg.aws_security_group.this: Modifying... [id=sg-0ccb4243a4143c561]
+aws_s3_object.platform_manifest: Modifications complete after 1s [id=duoc-caro-flefil-assets-897457304579/manifests/dev-platform.json]
+module.static_web_sg.aws_security_group.this: Modifications complete after 1s [id=sg-0ccb4243a4143c561]
+module.backend_sg.aws_security_group.this: Modifications complete after 1s [id=sg-0795becab2bb72b52]
+module.servidor_backend[2].aws_instance.this: Creating...
+module.servidor_backend[0].aws_instance.this: Modifying... [id=i-0903871004f8e904c]
+module.servidor_backend[1].aws_instance.this: Modifying... [id=i-0da0fcd176e137963]
+module.servidor_backend[2].aws_instance.this: Still creating... [00m10s elapsed]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m10s elapsed]
+module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-0903871004f8e904c, 00m10s elapsed]
+module.servidor_backend[2].aws_instance.this: Creation complete after 14s [id=i-039500035b7243757]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m20s elapsed]
+module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-0903871004f8e904c, 00m20s elapsed]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m30s elapsed]
+module.servidor_backend[0].aws_instance.this: Still modifying... [id=i-0903871004f8e904c, 00m30s elapsed]
+module.servidor_backend[0].aws_instance.this: Modifications complete after 34s [id=i-0903871004f8e904c]
+module.servidor_backend[1].aws_instance.this: Still modifying... [id=i-0da0fcd176e137963, 00m40s elapsed]
+module.servidor_backend[1].aws_instance.this: Modifications complete after 44s [id=i-0da0fcd176e137963]
+aws_lb_target_group_attachment.backend_attachment[2]: Creating...
+aws_lb_target_group_attachment.backend_attachment[2]: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:897457304579:targetgroup/duoc-caro-flefil-dev-api-tg/f6f07d38acac4e69,i-039500035b7243757,80]
+
+Apply complete! Resources: 2 added, 5 changed, 0 destroyed.
+
+Outputs:
+
+alb_backends_api_url = "http://duoc-caro-flefil-dev-api-423993202.us-east-1.elb.amazonaws.com"
+alb_sitio_estatico_url = "http://duoc-caro-flefil-dev-web-601559994.us-east-1.elb.amazonaws.com"
+backends_docker_ids = [
+  "i-0903871004f8e904c",
+  "i-0da0fcd176e137963",
+  "i-039500035b7243757",
+]
+cuenta_aws_y_region = {
+  "account_id" = "897457304579"
+  "ami_ubuntu" = "ami-0a084a1652a5603a3"
+  "region" = "us-east-1"
+}
+etiquetas_comunes = {
+  "Asignatura" = "AUY1103-IaC-I"
+  "Empresa" = "duoc"
+  "Environment" = "DEV"
+  "ManagedBy" = "Terraform"
+  "Owner" = "Francisco Flefil - Javier Caro"
+  "Prefijo" = "duoc-caro-flefil-dev"
+  "Project" = "caro-flefil"
+  "Region" = "us-east-1"
+  "Tier" = "Desarrollo y Pruebas"
+}
+nat_gateway_estado = "NAT deshabilitado en dev"
+prefijo_estandarizado = "duoc-caro-flefil-dev"
+rds_endpoint = "duoc-caro-flefil-dev-mysql.clhtxcrwfa8i.us-east-1.rds.amazonaws.com:3306"
+rds_password = <sensitive>
+regla_administracion_ssh_estado = "Regla SSH (puerto 22) HABILITADA en DEV para 190.21.86.131/32"
+resumen_parametrizacion_ambiente = {
+  "ambiente" = "DEV"
+  "ambientes_soportados" = [
+    "dev",
+    "prod",
+    "qa",
+    "staging",
+  ]
+  "cantidad_backends" = 3
+  "clase_instancia_rds" = "db.t3.micro"
+  "rds_deletion_protection" = false
+  "rds_multi_az" = false
+  "rds_retencion_backups" = 1
+  "rds_skip_final_snapshot" = true
+  "reglas_ec2_activas" = [
+    "ssh-admin-operador",
+    "http-healthcheck-interno",
+    "metrics-8080",
+  ]
+  "s3_versioning_activo" = false
+  "subredes_datos" = tolist([
+    "10.40.21.0/24",
+    "10.40.22.0/24",
+  ])
+  "subredes_privadas" = [
+    "10.40.11.0/24",
+    "10.40.12.0/24",
+  ]
+  "subredes_publicas" = [
+    "10.40.1.0/24",
+    "10.40.2.0/24",
+  ]
+  "tipo_instancia_ec2" = "t3.micro"
+  "zonas_disponibilidad" = tolist([
+    "us-east-1a",
+    "us-east-1b",
+  ])
+}
+s3_assets_bucket = {
+  "banner_key" = "assets/dev-banner.txt"
+  "bucket_arn" = "arn:aws:s3:::duoc-caro-flefil-assets-897457304579"
+  "bucket_name" = "duoc-caro-flefil-assets-897457304579"
+  "manifest_key" = "manifests/dev-platform.json"
+}
+security_groups_ids = {
+  "alb_api" = "sg-0dbe0183cae219401"
+  "alb_web" = "sg-09aec26b325b26c2e"
+  "backend" = "sg-0795becab2bb72b52"
+  "rds" = "sg-0d568da9f236af00d"
+  "static_web" = "sg-0ccb4243a4143c561"
+}
+servidor_estatico_id = "i-037e9642ea664cad0"
+subredes_datos_estado = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng"
+
+=== [3] Output actualizado (resumen_parametrizacion_ambiente) ===
+{
+  "ambiente": "DEV",
+  "ambientes_soportados": [
+    "dev",
+    "prod",
+    "qa",
+    "staging"
+  ],
+  "cantidad_backends": 3,
+  "clase_instancia_rds": "db.t3.micro",
+  "rds_deletion_protection": false,
+  "rds_multi_az": false,
+  "rds_retencion_backups": 1,
+  "rds_skip_final_snapshot": true,
+  "reglas_ec2_activas": [
+    "ssh-admin-operador",
+    "http-healthcheck-interno",
+    "metrics-8080"
+  ],
+  "s3_versioning_activo": false,
+  "subredes_datos": [
+    "10.40.21.0/24",
+    "10.40.22.0/24"
+  ],
+  "subredes_privadas": [
+    "10.40.11.0/24",
+    "10.40.12.0/24"
+  ],
+  "subredes_publicas": [
+    "10.40.1.0/24",
+    "10.40.2.0/24"
+  ],
+  "tipo_instancia_ec2": "t3.micro",
+  "zonas_disponibilidad": [
+    "us-east-1a",
+    "us-east-1b"
+  ]
+}
+
+=== [4] Verificación Round-Robin con 3 Nodos Backend Docker ===
+Petición #1 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #2 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #3 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #4 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #5 -> {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #6 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #7 -> {"environment":"DEV","instance_type":"t3.micro","node_id":3,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #8 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+Petición #9 -> {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+
+=== [5] Dry-run de Parametrización de Región Alternativa (us-west-2) en staging ===
+      ~ zonas_disponibilidad    = [
+          ~ "us-east-1a" -> "us-west-2a",
+          ~ "us-east-1b" -> "us-west-2b",
+        ]
+        # (5 unchanged attributes hidden)
+    }
+  ~ security_groups_ids              = {
+      ~ alb_api    = "sg-0dbe0183cae219401" -> (known after apply)
+      ~ alb_web    = "sg-09aec26b325b26c2e" -> (known after apply)
+      ~ backend    = "sg-0795becab2bb72b52" -> (known after apply)
+      ~ rds        = "sg-0d568da9f236af00d" -> (known after apply)
+      ~ static_web = "sg-0ccb4243a4143c561" -> (known after apply)
+    }
+  ~ subredes_datos_estado            = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng" -> "Subredes de datos HABILITADAS (10.55.21.0/24, 10.55.22.0/24) en Subnet Group: duoc-caro-flefil-staging-rds-datos-sng"
+Releasing state lock. This may take a few moments...

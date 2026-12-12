@@ -214,3 +214,9 @@ variable "iam_instance_profile" {
   description = "Perfil de instancia IAM permitido en AWS Academy Learner Lab"
   default     = "LabInstanceProfile"
 }
+
+variable "s3_assets_region" {
+  type        = string
+  description = "Región AWS donde reside el bucket S3 centralizado de assets (permite desplegar cómputo en cualquier región)"
+  default     = "us-east-1"
+}

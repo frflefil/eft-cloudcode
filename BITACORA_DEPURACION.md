@@ -38,9 +38,24 @@
 - **Causa raíz:** En versiones previas (`EP3`), pasar `environment = "staging"` arrojaba fallo de validación o `lookup()` al no existir el perfil en `local.config`.
 - **Solución aplicada:** Incorporación completa de `staging` en `variables.tf`, `local.config` y `environments/staging.tfvars`, junto a `coalesce()` para overrides opcionales (`ec2_instance_type_override`, `rds_instance_class_override`, `cantidad_backends_override`, `habilitar_ssh_admin`) y `politicas_seguridad_extra`.
 
-### Incidente 5 — Prevención de bloqueo en `terraform destroy` sobre S3 y RDS
-- **Causa raíz:** En AWS Academy Learner Lab, los buckets S3 no vacíos fallan al destruirse si `force_destroy = false`, y RDS falla si `deletion_protection = true` o si no tiene `final_snapshot_identifier` cuando `skip_final_snapshot = false`.
-- **Solución aplicada:** `force_destroy = !local.es_prod` en el módulo `s3_assets`, `deletion_protection = local.es_prod`, y sufijo único con `random_id.snapshot_suffix.hex` para `final_snapshot_identifier`.
+### Incidente 5 — Bloqueo SCP en AWS Academy Learner Lab sobre `s3:GetBucketObjectLockConfiguration` (Incidente Real en Vivo)
+- **Error exacto en AWS:**
+  ```text
+  Error: reading S3 Bucket (duoc-caro-flefil-dev-assets-897457304579) object lock configuration:
+  operation error S3: GetObjectLockConfiguration, https response error StatusCode: 403,
+  api error AccessDenied: User: arn:aws:sts::897457304579:assumed-role/voclabs/...
+  is not authorized to perform: s3:GetBucketObjectLockConfiguration ...
+  with an explicit deny in a service control policy: arn:aws:organizations::569473787046:policy/...
+  ```
+- **Diagnóstico y causa raíz:** Durante el ensayo general en vivo en AWS Academy Learner Lab con el proveedor `hashicorp/aws` `v6.75.0`, la creación del bucket S3 (`CreateBucket`) tuvo éxito, pero el paso inmediato de lectura (`Read`) del recurso `aws_s3_bucket` invoca `s3:GetBucketObjectLockConfiguration`, operación explícitamente denegada por la Service Control Policy (SCP) de AWS Organizations del laboratorio. Adicionalmente, `aws s3api head-bucket` y `get-bucket-location` sí están permitidos.
+- **Solución aplicada (en 3 pasos):**
+  1. Recuperación puntual del estado mediante `terraform state rm 'module.s3_assets.aws_s3_bucket.this[0]'` (uso legítimo de recuperación tras fallo SCP) y limpieza del bucket huérfano.
+  2. Aprovisionamiento idempotente y endurecido (versionamiento + AES256 + Public Access Block) del bucket de assets en `scripts/bootstrap_backend.sh`, descubrimiento en Terraform con `data "aws_s3_bucket" "assets"` y gestión declarativa del ciclo de vida de sus objetos con `aws_s3_object` (`jsonencode`, `md5`, `filemd5`).
+  3. Incorporación del 2.º módulo oficial del Terraform Registry **100% compatible con Learner Lab**: `terraform-aws-modules/security-group/aws` (`~> 5.0`) para los Security Groups de los ALBs (`module.alb_sg`), manteniendo además `terraform-aws-modules/vpc/aws` (`~> 6.0`) y los 2 módulos locales (`./modules/security_group` y `./modules/servidor`).
+
+### Incidente 6 — Prevención de bloqueo en `terraform destroy` sobre RDS
+- **Causa raíz:** En AWS Academy Learner Lab, `terraform destroy` falla sobre RDS si `deletion_protection = true` o si no se provee `final_snapshot_identifier` cuando `skip_final_snapshot = false`.
+- **Solución aplicada:** `deletion_protection = local.es_prod` y sufijo único con `random_id.snapshot_suffix.hex` para `final_snapshot_identifier`, logrando un `destroy` limpio y reproducible en `dev`.
 
 ---
 

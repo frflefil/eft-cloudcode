@@ -43,10 +43,10 @@ output "resumen_parametrizacion_ambiente" {
 }
 
 output "security_groups_ids" {
-  description = "IDs de los Security Groups generados mediante el módulo reutilizable ./modules/security_group"
+  description = "IDs de los Security Groups (módulo Registry terraform-aws-modules/security-group + módulo local)"
   value = {
-    alb_web    = module.alb_sg["web"].id
-    alb_api    = module.alb_sg["api"].id
+    alb_web    = module.alb_sg["web"].security_group_id
+    alb_api    = module.alb_sg["api"].security_group_id
     static_web = module.static_web_sg.id
     backend    = module.backend_sg.id
     rds        = module.rds_sg.id
@@ -79,10 +79,10 @@ output "alb_backends_api_url" {
 }
 
 output "s3_assets_bucket" {
-  description = "Información del bucket S3 de activos creado con el módulo oficial del Terraform Registry"
+  description = "Información del bucket S3 de activos descubierto vía data source y objetos gestionados por Terraform"
   value = {
-    bucket_name  = module.s3_assets.s3_bucket_id
-    bucket_arn   = module.s3_assets.s3_bucket_arn
+    bucket_name  = data.aws_s3_bucket.assets.id
+    bucket_arn   = data.aws_s3_bucket.assets.arn
     manifest_key = aws_s3_object.platform_manifest.key
     banner_key   = aws_s3_object.banner_institucional.key
   }

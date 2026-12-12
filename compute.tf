@@ -8,7 +8,7 @@ resource "aws_lb" "this" {
   name               = each.value.nombre_alb
   internal           = false
   load_balancer_type = "application"
-  security_groups    = [module.alb_sg[each.key].id]
+  security_groups    = [module.alb_sg[each.key].security_group_id]
   subnets            = module.vpc.public_subnets
 
   tags = merge(local.tags_comunes, {
@@ -81,14 +81,14 @@ module "servidor_estatico" {
     vpc_cidr             = var.vpc_cidr
     zonas                = join(", ", local.azs_seleccionadas)
     tipo_instancia       = local.tipo_instancia
-    s3_bucket_name       = module.s3_assets.s3_bucket_id
+    s3_bucket_name       = data.aws_s3_bucket.assets.id
     banner_institucional = trimspace(file("${path.module}/templates/banner.txt"))
     status_json = jsonencode({
       environment   = local.ambiente_upper
       region        = var.aws_region
       prefix        = local.prefijo
       instance_type = local.tipo_instancia
-      s3_bucket     = module.s3_assets.s3_bucket_id
+      s3_bucket     = data.aws_s3_bucket.assets.id
       owners        = local.integrantes_limpios
       az_count      = length(local.azs_seleccionadas)
     })

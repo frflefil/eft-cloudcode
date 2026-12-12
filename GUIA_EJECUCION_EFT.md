@@ -2,6 +2,19 @@
 
 Guion paso a paso para ejecutar y demostrar **los 12 indicadores de la rúbrica (100%)** durante la Evaluación Final Transversal (5 horas, individual, AWS Academy Learner Lab).
 
+> **Ejecución automatizada paso a paso (recomendada para la presentación en vivo):**
+> Puedes ejecutar todo el examen con pausas interactivas usando `./scripts/demo_eft.sh all`, o invocar cada fase individualmente:
+> ```bash
+> ./scripts/demo_eft.sh bootstrap   # Verifica AWS y crea buckets S3 (tfstate + assets)
+> ./scripts/demo_eft.sh validate    # init, fmt, validate y plan de dev/qa/staging/prod
+> ./scripts/demo_eft.sh apply       # Despliega dev en AWS
+> ./scripts/demo_eft.sh test        # Pruebas en vivo: ALB web, Docker round-robin, S3, State y RDS
+> ./scripts/demo_eft.sh drift       # Simula drift en AWS, detecta con refresh-only y corrige
+> ./scripts/demo_eft.sh debug       # terraform console, validaciones defensivas y TF_LOG
+> ./scripts/demo_eft.sh item2       # Escala a 3 backends + regla SG 8080 + dry-run región us-west-2
+> ./scripts/demo_eft.sh destroy     # Desmantela todo limpiamente y verifica state vacío
+> ```
+
 ---
 
 ## Fase 0 — Preparación del Entorno y Clonación (Ítem I)

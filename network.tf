@@ -33,15 +33,27 @@ module "vpc" {
   })
 }
 
-# 2. Security Groups de los ALBs (web y api) refactorizados con módulo local + for_each
+# 2. Security Groups de los ALBs (2.º Módulo Oficial del Registry + for_each)
 module "alb_sg" {
-  source   = "./modules/security_group"
+  source   = "terraform-aws-modules/security-group/aws"
+  version  = "~> 5.0"
   for_each = local.balanceadores
 
-  name               = format("%s-%s-alb-sg", local.prefijo, each.key)
-  description        = format("Security Group parametrizado para %s", each.value.descripcion)
-  vpc_id             = module.vpc.vpc_id
-  ingress_cidr_rules = local.reglas_alb_ingress
+  name        = format("%s-%s-alb-sg", local.prefijo, each.key)
+  description = format("Security Group oficial del Registry para %s", each.value.descripcion)
+  vpc_id      = module.vpc.vpc_id
+
+  ingress_with_cidr_blocks = [
+    for r in local.reglas_alb_ingress : {
+      from_port   = r.from_port
+      to_port     = r.to_port
+      protocol    = r.protocol
+      description = r.descripcion
+      cidr_blocks = join(",", r.cidr_blocks)
+    }
+  ]
+
+  egress_rules = ["all-all"]
 
   tags = merge(local.tags_comunes, {
     Role = format("ALB-SG-%s", upper(each.key))
@@ -62,7 +74,7 @@ module "static_web_sg" {
       from_port       = 80
       to_port         = 80
       protocol        = "tcp"
-      security_groups = [module.alb_sg["web"].id]
+      security_groups = [module.alb_sg["web"].security_group_id]
     }
   ]
 
@@ -95,7 +107,7 @@ module "backend_sg" {
       from_port       = 80
       to_port         = 80
       protocol        = "tcp"
-      security_groups = [module.alb_sg["api"].id]
+      security_groups = [module.alb_sg["api"].security_group_id]
     }
   ]
 

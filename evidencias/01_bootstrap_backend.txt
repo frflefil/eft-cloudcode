@@ -1,0 +1,14 @@
+[1/4] Cuenta AWS detectada: 897457304579 | Región: us-east-1
+[2/4] Verificando o creando bucket S3 de estado: duoc-caro-flefil-tfstate-897457304579
+{
+    "BucketArn": "arn:aws:s3:::duoc-caro-flefil-tfstate-897457304579",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+      -> El bucket duoc-caro-flefil-tfstate-897457304579 ya existe.
+[3/4] Habilitando versionamiento, cifrado AES256 y Public Access Block...
+[4/4] Actualizando archivos backend/*.hcl...
+
+Backend S3 listo: s3://duoc-caro-flefil-tfstate-897457304579
+Siguiente paso:
+  terraform init -reconfigure -backend-config=backend/dev.hcl

@@ -9,11 +9,13 @@ Proyecto Terraform multi-ambiente en **AWS** (`caro-flefil`) estructurado y vali
 La infraestructura implementa una plataforma web completa de 4 capas en AWS, 100% declarativa, modular y parametrizable para **4 ambientes** (`dev`, `qa`, `staging`, `prod`):
 
 1. **Red (Módulo oficial del Terraform Registry):** `terraform-aws-modules/vpc/aws` (`~> 6.0`, resuelto en `6.9.0`) con subredes públicas, privadas y de datos calculadas dinámicamente con `cidrsubnet()` y NAT Gateway condicional.
-2. **Seguridad (Módulo local reutilizable `./modules/security_group`):** Refactorización de los 5 Security Groups (`alb_sg["web"]`, `alb_sg["api"]`, `static_web_sg`, `backend_sg`, `rds_sg`) con bloques `dynamic` y reglas filtradas por ambiente (`for ... if contains(...)`) más políticas extra inyectables vía variable.
+2. **Seguridad (2.º Módulo oficial del Registry + Módulo local reutilizable):**
+   - `terraform-aws-modules/security-group/aws` (`~> 5.0`, resuelto en `5.3.1`) para los Security Groups de los ALBs (`alb_sg["web"]`, `alb_sg["api"]`) con `for_each`.
+   - Módulo local `./modules/security_group` reutilizado en `static_web_sg`, `backend_sg` y `rds_sg` con bloques `dynamic` y reglas filtradas por ambiente (`for ... if contains(...)`) más políticas extra inyectables vía variable.
 3. **Cómputo y Balanceo (`./modules/servidor` + ALBs con `for_each`):**
    - 2 Application Load Balancers (`web` y `api`) con Target Groups y Health Checks HTTP.
    - 1 servidor Web Estático (Nginx + `status.json`) y `N` réplicas Backend Docker (`count` parametrizado por ambiente y sobreescribible) con IMDSv2 obligatorio y volumen `gp3` cifrado.
-4. **Almacenamiento (2.º Módulo oficial del Terraform Registry):** `terraform-aws-modules/s3-bucket/aws` (`~> 5.0`, resuelto en `5.18.0`) con cifrado AES256, Public Access Block total, versionamiento condicional (`staging`/`prod`) y objetos sincronizados (`jsonencode`/`md5`/`filemd5`).
+4. **Almacenamiento S3 (`data "aws_s3_bucket"` + `aws_s3_object`):** Bucket endurecido (versionamiento, AES256, Public Access Block) aprovisionado idempotentemente en `scripts/bootstrap_backend.sh` (sorteando la SCP `s3:GetBucketObjectLockConfiguration` de AWS Academy Learner Lab), con objetos manifiesto y banner gestionados declarativamente vía `jsonencode()`, `md5()` y `filemd5()`.
 5. **Persistencia (RDS MySQL 8.0):** Instancia administrada con contraseña aleatoria (`random_password`), DB Subnet Group condicional, Parameter Group exclusivo de `prod`, Multi-AZ/deletion protection condicionales y estrategia de snapshot final / restauración.
 6. **Backend Remoto S3 (`backend.tf` + `backend/*.hcl`):** Estado remoto cifrado, versionado y con bloqueo nativo (`use_lockfile = true`, Terraform `>= 1.10`) aislado por ambiente (`eft/<env>/terraform.tfstate`).
 
@@ -49,11 +51,11 @@ La infraestructura implementa una plataforma web completa de 4 capas en AWS, 100
 | **IE2.3.1** Backend remoto | 10% | `backend.tf` (`encrypt = true`, `use_lockfile = true`), `backend/*.hcl` y `scripts/bootstrap_backend.sh`. |
 | **IE2.3.2** Corrección de discrepancias | 10% | Procedimiento práctico de simulación y reconciliación de *drift* (`plan -refresh-only` + `apply`) en `GUIA_EJECUCION_EFT.md` y `BITACORA_DEPURACION.md`. |
 | **IE3.1.1** Diversidad de recursos AWS | 10% | VPC, Subredes, IGW/NAT, SGs, 2 ALBs, Target Groups, EC2 Nginx, EC2 Docker, S3 Bucket + Objects, RDS MySQL 8.0. |
-| **IE3.1.2** Modularidad y Data Sources | 10% | 5 `data` sources en `data.tf` (`aws_ami` con `postcondition`, `aws_availability_zones`, `aws_region`, `aws_caller_identity`, `http`) + separación por capas (`network.tf`, `compute.tf`, `storage.tf`, `database.tf`). |
+| **IE3.1.2** Modularidad y Data Sources | 10% | 6 `data` sources (`aws_ami` con `postcondition`, `aws_availability_zones`, `aws_region`, `aws_caller_identity`, `aws_s3_bucket`, `http`) + separación por capas (`network.tf`, `compute.tf`, `storage.tf`, `database.tf`). |
 | **IL3.3.1** Técnicas de debugging | 7% | Uso de `terraform validate`, `terraform console`, `TF_LOG`, `terraform state`, `validation` y `precondition`/`postcondition`. |
-| **IL3.3.2** Aplicación de correcciones | 8% | 5 incidentes documentados con causa raíz y prevención defensiva en `BITACORA_DEPURACION.md` (apoyado con análisis en `gemma2:2b` local). |
-| **IL4.1.1** Selección módulos Registry | 7% | Módulos verificados y mantenidos por `terraform-aws-modules` (`vpc` `~> 6.0` y `s3-bucket` `~> 5.0`), elegidos por compatibilidad con AWS provider `~> 6.0`, auditoría de seguridad, documentación y mantenimiento activo. |
-| **IL4.1.2** Integración de módulos | 8% | 2 módulos del Registry (`vpc`, `s3_assets`) + 2 módulos locales reutilizables (`./modules/security_group`, `./modules/servidor`). |
+| **IL3.3.2** Aplicación de correcciones | 8% | 6 incidentes documentados con causa raíz y prevención defensiva en `BITACORA_DEPURACION.md` (incluyendo resolución real de SCP Learner Lab + análisis en `gemma2:2b` local). |
+| **IL4.1.1** Selección módulos Registry | 7% | Módulos verificados y mantenidos por `terraform-aws-modules` (`vpc` `~> 6.0` y `security-group` `~> 5.0`), elegidos por compatibilidad con AWS provider `~> 6.0` y AWS Academy Learner Lab, auditoría de seguridad, documentación y mantenimiento activo. |
+| **IL4.1.2** Integración de módulos | 8% | 2 módulos del Registry (`vpc`, `alb_sg`) + 2 módulos locales reutilizables (`./modules/security_group`, `./modules/servidor`). |
 | **IE5.2.1** Funciones internas | 7% | `cidrsubnet`, `cidrnetmask`, `cidrhost`, `lookup`, `coalesce`, `try`, `can`, `merge`, `concat`, `flatten`, `slice`, `zipmap`, `format`, `substr`, `trim`, `lower`, `upper`, `title`, `join`, `distinct`, `templatefile`, `jsonencode`, `md5`, `filemd5`. |
 | **IE5.2.2** Legibilidad y manipulación | 8% | `locals.tf` estructurado en 5 bloques lógicos, variables validadas en `variables.tf` y outputs consolidados en `outputs.tf`. |
 

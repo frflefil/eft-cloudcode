@@ -1,0 +1,2425 @@
+data.http.mi_ip: Reading...
+data.http.mi_ip: Read complete after 0s [id=https://checkip.amazonaws.com]
+data.aws_availability_zones.available: Reading...
+data.aws_ami.ubuntu: Reading...
+data.aws_region.current: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_region.current: Read complete after 0s [id=us-east-1]
+data.aws_caller_identity.current: Read complete after 0s [id=897457304579]
+data.aws_s3_bucket.assets: Reading...
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+data.aws_s3_bucket.assets: Read complete after 1s [id=duoc-caro-flefil-assets-897457304579]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-0a084a1652a5603a3]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.mysql will be created
+  + resource "aws_db_instance" "mysql" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = false
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 1
+      + backup_target                         = (known after apply)
+      + backup_window                         = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "appdb"
+      + db_subnet_group_name                  = "duoc-caro-flefil-dev-rds-datos-sng"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "8.0"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "duoc-caro-flefil-dev-mysql"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + multi_tenant                          = (known after apply)
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = "default.mysql8.0"
+      + password                              = (sensitive value)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = true
+      + region                                = "us-east-1"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = (known after apply)
+      + tags                                  = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-mysql"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                              = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-mysql"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = (sensitive value)
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # aws_db_subnet_group.rds_datos[0] will be created
+  + resource "aws_db_subnet_group" "rds_datos" {
+      + arn                     = (known after apply)
+      + description             = "Subnet Group dedicado en las subredes de datos calculadas"
+      + id                      = (known after apply)
+      + name                    = "duoc-caro-flefil-dev-rds-datos-sng"
+      + name_prefix             = (known after apply)
+      + region                  = "us-east-1"
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-rds-datos-sng"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-rds-datos-sng"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # aws_lb.this["api"] will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "duoc-caro-flefil-dev-api"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-east-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "api"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                                     = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "api"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # aws_lb.this["web"] will be created
+  + resource "aws_lb" "this" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "duoc-caro-flefil-dev-web"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "us-east-1"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags                                                         = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "web"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                                     = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "web"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # aws_lb_listener.http["api"] will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-east-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # aws_lb_listener.http["web"] will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "us-east-1"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # aws_lb_target_group.this["api"] will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "duoc-caro-flefil-dev-api-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api-tg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "api"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api-tg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "api"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 25
+          + matcher             = "200"
+          + path                = "/"
+          + port                = "80"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group.this["web"] will be created
+  + resource "aws_lb_target_group" "this" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "duoc-caro-flefil-dev-web-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "us-east-1"
+      + slow_start                         = 0
+      + tags                               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web-tg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "web"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web-tg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "web"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 25
+          + matcher             = "200"
+          + path                = "/"
+          + port                = "80"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group_attachment.backend_attachment[0] will be created
+  + resource "aws_lb_target_group_attachment" "backend_attachment" {
+      + id               = (known after apply)
+      + port             = 80
+      + region           = "us-east-1"
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # aws_lb_target_group_attachment.backend_attachment[1] will be created
+  + resource "aws_lb_target_group_attachment" "backend_attachment" {
+      + id               = (known after apply)
+      + port             = 80
+      + region           = "us-east-1"
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # aws_lb_target_group_attachment.static_attachment will be created
+  + resource "aws_lb_target_group_attachment" "static_attachment" {
+      + id               = (known after apply)
+      + port             = 80
+      + region           = "us-east-1"
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # aws_s3_object.banner_institucional will be created
+  + resource "aws_s3_object" "banner_institucional" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = "duoc-caro-flefil-assets-897457304579"
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content_type                          = "text/plain"
+      + etag                                  = "d8faa9cb44d9870cdd98fd65637584c7"
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "assets/dev-banner.txt"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + source                                = "./templates/banner.txt"
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # aws_s3_object.platform_manifest will be created
+  + resource "aws_s3_object" "platform_manifest" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = "duoc-caro-flefil-assets-897457304579"
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content                               = jsonencode(
+            {
+              + azs           = [
+                  + "us-east-1a",
+                  + "us-east-1b",
+                ]
+              + backends      = 2
+              + environment   = "DEV"
+              + instance_type = "t3.micro"
+              + owners        = [
+                  + "francisco flefil",
+                  + "javier caro",
+                ]
+              + project       = "duoc-caro-flefil-dev"
+              + rds_class     = "db.t3.micro"
+              + region        = "us-east-1"
+              + vpc_cidr      = "10.40.0.0/16"
+            }
+        )
+      + content_type                          = "application/json"
+      + etag                                  = "b660a5efef3a5960c8dfc9a83c448920"
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "manifests/dev-platform.json"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + version_id                            = (known after apply)
+    }
+
+  # random_id.snapshot_suffix will be created
+  + resource "random_id" "snapshot_suffix" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 4
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+  # random_password.db_password will be created
+  + resource "random_password" "db_password" {
+      + bcrypt_hash      = (sensitive value)
+      + id               = (known after apply)
+      + length           = 16
+      + lower            = true
+      + min_lower        = 0
+      + min_numeric      = 0
+      + min_special      = 0
+      + min_upper        = 0
+      + number           = true
+      + numeric          = true
+      + override_special = "!#$%&*()-_=+[]{}<>:?"
+      + result           = (sensitive value)
+      + special          = false
+      + upper            = true
+    }
+
+  # module.alb_sg["api"].aws_security_group.this_name_prefix[0] will be created
+  + resource "aws_security_group" "this_name_prefix" {
+      + arn                    = (known after apply)
+      + description            = "Security Group oficial del Registry para Balanceador publico para los Backends Docker API"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "duoc-caro-flefil-dev-api-alb-sg-"
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api-alb-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "ALB-SG-API"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api-alb-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "ALB-SG-API"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+
+      + timeouts {
+          + create = "10m"
+          + delete = "15m"
+        }
+    }
+
+  # module.alb_sg["api"].aws_security_group_rule.egress_rules[0] will be created
+  + resource "aws_security_group_rule" "egress_rules" {
+      + cidr_blocks              = [
+          + "0.0.0.0/0",
+        ]
+      + description              = "All protocols"
+      + from_port                = -1
+      + id                       = (known after apply)
+      + ipv6_cidr_blocks         = [
+          + "::/0",
+        ]
+      + prefix_list_ids          = []
+      + protocol                 = "-1"
+      + region                   = "us-east-1"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = -1
+      + type                     = "egress"
+    }
+
+  # module.alb_sg["api"].aws_security_group_rule.ingress_with_cidr_blocks[0] will be created
+  + resource "aws_security_group_rule" "ingress_with_cidr_blocks" {
+      + cidr_blocks              = [
+          + "0.0.0.0/0",
+        ]
+      + description              = "Acceso publico TCP puerto 80 hacia ALB"
+      + from_port                = 80
+      + id                       = (known after apply)
+      + protocol                 = "tcp"
+      + region                   = "us-east-1"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 80
+      + type                     = "ingress"
+    }
+
+  # module.alb_sg["web"].aws_security_group.this_name_prefix[0] will be created
+  + resource "aws_security_group" "this_name_prefix" {
+      + arn                    = (known after apply)
+      + description            = "Security Group oficial del Registry para Balanceador publico para el Sitio Web Estatico"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "duoc-caro-flefil-dev-web-alb-sg-"
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web-alb-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "ALB-SG-WEB"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web-alb-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "ALB-SG-WEB"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+
+      + timeouts {
+          + create = "10m"
+          + delete = "15m"
+        }
+    }
+
+  # module.alb_sg["web"].aws_security_group_rule.egress_rules[0] will be created
+  + resource "aws_security_group_rule" "egress_rules" {
+      + cidr_blocks              = [
+          + "0.0.0.0/0",
+        ]
+      + description              = "All protocols"
+      + from_port                = -1
+      + id                       = (known after apply)
+      + ipv6_cidr_blocks         = [
+          + "::/0",
+        ]
+      + prefix_list_ids          = []
+      + protocol                 = "-1"
+      + region                   = "us-east-1"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = -1
+      + type                     = "egress"
+    }
+
+  # module.alb_sg["web"].aws_security_group_rule.ingress_with_cidr_blocks[0] will be created
+  + resource "aws_security_group_rule" "ingress_with_cidr_blocks" {
+      + cidr_blocks              = [
+          + "0.0.0.0/0",
+        ]
+      + description              = "Acceso publico TCP puerto 80 hacia ALB"
+      + from_port                = 80
+      + id                       = (known after apply)
+      + protocol                 = "tcp"
+      + region                   = "us-east-1"
+      + security_group_id        = (known after apply)
+      + security_group_rule_id   = (known after apply)
+      + self                     = false
+      + source_security_group_id = (known after apply)
+      + to_port                  = 80
+      + type                     = "ingress"
+    }
+
+  # module.backend_sg.aws_security_group.this will be created
+  + resource "aws_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = "SG para backends Docker: HTTP desde ALB API y politicas filtradas por ambiente"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "Salida general permitida"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "10.40.0.0/16",
+                ]
+              + description      = "Trafico HTTP interno de diagnostico dentro de la VPC"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 80
+            },
+          + {
+              + cidr_blocks      = [
+                  + "190.21.86.131/32",
+                ]
+              + description      = "Administracion SSH puerto 22 desde la IP publica del operador"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "HTTP exclusivamente desde el ALB de backends API"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 80
+            },
+        ]
+      + name                   = "duoc-caro-flefil-dev-api-ec2-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api-ec2-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "API-EC2-SG"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-api-ec2-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "API-EC2-SG"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.rds_sg.aws_security_group.this will be created
+  + resource "aws_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = "SG para RDS MySQL 3306: trafico desde backends Docker y operador en dev"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "Salida general permitida"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "190.21.86.131/32",
+                ]
+              + description      = "Acceso MySQL 3306 directo desde la IP del operador en ambiente dev"
+              + from_port        = 3306
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 3306
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "Acceso MySQL 3306 desde el SG de los servidores backend"
+              + from_port        = 3306
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 3306
+            },
+        ]
+      + name                   = "duoc-caro-flefil-dev-rds-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-rds-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "RDS-SG"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-rds-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "RDS-SG"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.servidor_backend[0].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = "ami-0a084a1652a5603a3"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-1"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "1"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-1"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "1"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #1 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+                <h2>Nodo Backend Docker #1 de 2</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.1.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":1,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-1 --restart always backend-service:latest
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.servidor_backend[1].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = "ami-0a084a1652a5603a3"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-2"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "2"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-backend-2"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "ReplicaId"   = "2"
+          + "Role"        = "Backend-Docker"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y docker.io
+            
+            systemctl start docker
+            systemctl enable docker
+            
+            mkdir -p /opt/backend
+            cat << 'DOCKERFILE' > /opt/backend/Dockerfile
+            FROM nginx:alpine
+            RUN apk add --no-cache bash
+            COPY index.html /usr/share/nginx/html/index.html
+            COPY health.json /usr/share/nginx/html/health.json
+            EXPOSE 80
+            CMD ["nginx", "-g", "daemon off;"]
+            DOCKERFILE
+            
+            cat << 'HTML' > /opt/backend/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Backend Docker #2 - DEV</title>
+              <style>
+                body { font-family: monospace; background: #111827; color: #e5e7eb; padding: 30px; text-align: center; }
+                .box { background: #1f2937; border: 1px solid #374151; border-radius: 10px; max-width: 620px; margin: auto; padding: 24px; }
+                h2 { color: #10b981; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+                <h2>Nodo Backend Docker #2 de 2</h2>
+                <p><strong>Ambiente:</strong> DEV</p>
+                <p><strong>Región AWS:</strong> us-east-1</p>
+                <p><strong>Instancia EC2:</strong> t3.micro</p>
+                <p><strong>Prefijo:</strong> duoc-caro-flefil-dev</p>
+                <p><strong>Responsables:</strong> Francisco Flefil - Javier Caro</p>
+                <p><strong>Subred Asignada:</strong> 10.40.2.0/24</p>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /opt/backend/health.json
+            {"environment":"DEV","instance_type":"t3.micro","node_id":2,"prefix":"duoc-caro-flefil-dev","region":"us-east-1","status":"healthy"}
+            JSON
+            
+            docker build -t backend-service:latest /opt/backend
+            docker run -d -p 80:80 --name backend-replica-2 --restart always backend-service:latest
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.servidor_estatico.aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = "ami-0a084a1652a5603a3"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-1"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = (known after apply)
+      + tags                                 = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-sitio-estatico"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "Sitio-Estatico"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-ec2-sitio-estatico"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "Sitio-Estatico"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #!/bin/bash
+            set -e
+            apt-get update -y
+            apt-get install -y nginx
+            
+            systemctl start nginx
+            systemctl enable nginx
+            
+            cat << 'HTML' > /var/www/html/index.html
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>EFT AUY1103 - Ambiente DEV</title>
+              <style>
+                body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #f8fafc; text-align: center; padding: 40px; }
+                .card { background: #1e293b; max-width: 760px; margin: 0 auto; padding: 32px; border-radius: 14px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+                .badge { display: inline-block; background: #0284c7; color: #ffffff; padding: 8px 18px; border-radius: 999px; font-weight: bold; font-size: 1.1rem; letter-spacing: 1px; margin-bottom: 16px; }
+                h1 { color: #38bdf8; margin-top: 0; }
+                p { font-size: 1.1rem; line-height: 1.6; }
+                .highlight { color: #4ade80; font-weight: bold; }
+                .meta { background: #0f172a; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 0.95rem; color: #cbd5e1; margin-top: 20px; text-align: left; }
+              </style>
+            </head>
+            <body>
+              <div class="card">
+                <div class="badge">EFT — AMBIENTE: DEV</div>
+                <h1>Sitio Web Estático Corporativo</h1>
+                <p>Responsables: <span class="highlight">Francisco Flefil - Javier Caro</span></p>
+                <p>Prefijo Estandarizado: <span class="highlight">duoc-caro-flefil-dev</span></p>
+                <p>Asignatura: <span class="highlight">AUY1103-IaC-I</span></p>
+                <div class="meta">
+                  <div><strong>Región AWS:</strong> us-east-1</div>
+                  <div><strong>VPC CIDR:</strong> 10.40.0.0/16</div>
+                  <div><strong>Zonas Activas:</strong> us-east-1a, us-east-1b</div>
+                  <div><strong>Tipo Instancia EC2:</strong> t3.micro</div>
+                  <div><strong>Bucket Assets S3:</strong> duoc-caro-flefil-assets-897457304579</div>
+                  <div><strong>Banner Institucional:</strong> Escuela de Informática y Telecomunicaciones - Duoc UC | EFT AUY1103 IaC Multi-Ambiente</div>
+                </div>
+              </div>
+            </body>
+            </html>
+            HTML
+            
+            cat << 'JSON' > /var/www/html/status.json
+            {"az_count":2,"environment":"DEV","instance_type":"t3.micro","owners":["francisco flefil","javier caro"],"prefix":"duoc-caro-flefil-dev","region":"us-east-1","s3_bucket":"duoc-caro-flefil-assets-897457304579"}
+            JSON
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.static_web_sg.aws_security_group.this will be created
+  + resource "aws_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = "SG para servidor web estatico: HTTP desde ALB web y politicas filtradas por ambiente"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "Salida general permitida"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "10.40.0.0/16",
+                ]
+              + description      = "Trafico HTTP interno de diagnostico dentro de la VPC"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 80
+            },
+          + {
+              + cidr_blocks      = [
+                  + "190.21.86.131/32",
+                ]
+              + description      = "Administracion SSH puerto 22 desde la IP publica del operador"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "HTTP exclusivamente desde el ALB del sitio estatico"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 80
+            },
+        ]
+      + name                   = "duoc-caro-flefil-dev-web-ec2-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web-ec2-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "Web-EC2-SG"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-web-ec2-sg"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Role"        = "Web-EC2-SG"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] will be created
+  + resource "aws_default_network_acl" "this" {
+      + arn                    = (known after apply)
+      + default_network_acl_id = (known after apply)
+      + id                     = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+
+      + egress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + egress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+
+      + ingress {
+          + action          = "allow"
+          + from_port       = 0
+          + ipv6_cidr_block = "::/0"
+          + protocol        = "-1"
+          + rule_no         = 101
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+      + ingress {
+          + action          = "allow"
+          + cidr_block      = "0.0.0.0/0"
+          + from_port       = 0
+          + protocol        = "-1"
+          + rule_no         = 100
+          + to_port         = 0
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be created
+  + resource "aws_default_route_table" "default" {
+      + arn                    = (known after apply)
+      + default_route_table_id = (known after apply)
+      + id                     = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + route                  = (known after apply)
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be created
+  + resource "aws_default_security_group" "this" {
+      + arn                    = (known after apply)
+      + description            = (known after apply)
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "us-east-1"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all               = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be created
+  + resource "aws_internet_gateway" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "us-east-1"
+      + tags     = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_route.database_internet_gateway[0] will be created
+  + resource "aws_route" "database_internet_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be created
+  + resource "aws_route" "public_internet_gateway" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-1"
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+
+      + timeouts {
+          + create = "5m"
+        }
+    }
+
+  # module.vpc.aws_route_table.database[0] will be created
+  + resource "aws_route_table" "database" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all         = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.private[0] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all         = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.private[1] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all         = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public[0] will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "us-east-1"
+      + route            = (known after apply)
+      + tags             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all         = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.database[0] will be created
+  + resource "aws_route_table_association" "database" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.database[1] will be created
+  + resource "aws_route_table_association" "database" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.database[0] will be created
+  + resource "aws_subnet" "database" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.40.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.database[1] will be created
+  + resource "aws_subnet" "database" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.40.22.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.40.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.40.12.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.40.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.40.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be created
+  + resource "aws_vpc" "this" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.40.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "us-east-1"
+      + tags                                 = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+      + tags_all                             = {
+          + "Asignatura"  = "AUY1103-IaC-I"
+          + "Empresa"     = "duoc"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "duoc-caro-flefil-dev-vpc"
+          + "Owner"       = "Francisco Flefil - Javier Caro"
+          + "Prefijo"     = "duoc-caro-flefil-dev"
+          + "Project"     = "caro-flefil"
+          + "Region"      = "us-east-1"
+          + "Tier"        = "Desarrollo y Pruebas"
+        }
+    }
+
+Plan: 50 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alb_backends_api_url             = (known after apply)
+  + alb_sitio_estatico_url           = (known after apply)
+  + backends_docker_ids              = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + cuenta_aws_y_region              = {
+      + account_id = "897457304579"
+      + ami_ubuntu = "ami-0a084a1652a5603a3"
+      + region     = "us-east-1"
+    }
+  + etiquetas_comunes                = {
+      + Asignatura  = "AUY1103-IaC-I"
+      + Empresa     = "duoc"
+      + Environment = "DEV"
+      + ManagedBy   = "Terraform"
+      + Owner       = "Francisco Flefil - Javier Caro"
+      + Prefijo     = "duoc-caro-flefil-dev"
+      + Project     = "caro-flefil"
+      + Region      = "us-east-1"
+      + Tier        = "Desarrollo y Pruebas"
+    }
+  + nat_gateway_estado               = "NAT deshabilitado en dev"
+  + prefijo_estandarizado            = "duoc-caro-flefil-dev"
+  + rds_endpoint                     = (known after apply)
+  + rds_password                     = (sensitive value)
+  + regla_administracion_ssh_estado  = "Regla SSH (puerto 22) HABILITADA en DEV para 190.21.86.131/32"
+  + resumen_parametrizacion_ambiente = {
+      + ambiente                = "DEV"
+      + ambientes_soportados    = [
+          + "dev",
+          + "prod",
+          + "qa",
+          + "staging",
+        ]
+      + cantidad_backends       = 2
+      + clase_instancia_rds     = "db.t3.micro"
+      + rds_deletion_protection = false
+      + rds_multi_az            = false
+      + rds_retencion_backups   = 1
+      + rds_skip_final_snapshot = true
+      + reglas_ec2_activas      = [
+          + "ssh-admin-operador",
+          + "http-healthcheck-interno",
+        ]
+      + s3_versioning_activo    = false
+      + subredes_datos          = [
+          + "10.40.21.0/24",
+          + "10.40.22.0/24",
+        ]
+      + subredes_privadas       = [
+          + "10.40.11.0/24",
+          + "10.40.12.0/24",
+        ]
+      + subredes_publicas       = [
+          + "10.40.1.0/24",
+          + "10.40.2.0/24",
+        ]
+      + tipo_instancia_ec2      = "t3.micro"
+      + zonas_disponibilidad    = [
+          + "us-east-1a",
+          + "us-east-1b",
+        ]
+    }
+  + s3_assets_bucket                 = {
+      + banner_key   = "assets/dev-banner.txt"
+      + bucket_arn   = "arn:aws:s3:::duoc-caro-flefil-assets-897457304579"
+      + bucket_name  = "duoc-caro-flefil-assets-897457304579"
+      + manifest_key = "manifests/dev-platform.json"
+    }
+  + security_groups_ids              = {
+      + alb_api    = (known after apply)
+      + alb_web    = (known after apply)
+      + backend    = (known after apply)
+      + rds        = (known after apply)
+      + static_web = (known after apply)
+    }
+  + servidor_estatico_id             = (known after apply)
+  + subredes_datos_estado            = "Subredes de datos HABILITADAS (10.40.21.0/24, 10.40.22.0/24) en Subnet Group: duoc-caro-flefil-dev-rds-datos-sng"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
