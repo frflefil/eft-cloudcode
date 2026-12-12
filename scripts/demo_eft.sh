@@ -37,9 +37,14 @@ fi
 CYAN='\033[0;36m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
+MAGENTA='\033[0;35m'
 RED='\033[0;31m'
 BOLD='\033[1m'
 NC='\033[0m'
+
+# URLs base dinámicas para enlaces clicables de GitHub y Consola AWS
+REPO_URL="$(git remote get-url origin 2>/dev/null | sed -E 's|\.git$||' || echo "https://github.com/frflefil/eft-cloudcode")"
+AWS_REGION_UI="${AWS_REGION:-us-east-1}"
 
 banner() {
   echo -e "\n${CYAN}${BOLD}================================================================================${NC}"
@@ -50,6 +55,20 @@ banner() {
 ok()   { echo -e "${GREEN}[OK]${NC} $1"; }
 info() { echo -e "${YELLOW}[INFO]${NC} $1"; }
 fail() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
+
+evidence_box() {
+  local title="$1"
+  shift
+  echo -e "\n${MAGENTA}${BOLD}┌─ EVIDENCIAS PARA MOSTRAR AL DOCENTE: ${title}${NC}"
+  for line in "$@"; do
+    echo -e "${MAGENTA}│${NC}  ${line}"
+  done
+  echo -e "${MAGENTA}${BOLD}└──────────────────────────────────────────────────────────────────────────────${NC}"
+}
+
+get_account_id() {
+  aws sts get-caller-identity --query Account --output text 2>/dev/null || echo "<ACCOUNT_ID>"
+}
 
 pause_step() {
   if [[ "${AUTO_MODE}" == "false" ]]; then
@@ -118,6 +137,18 @@ phase_bootstrap() {
   terraform version | tee "${EVID_DIR}/01_terraform_version.txt"
   ./scripts/bootstrap_backend.sh | tee "${EVID_DIR}/01_bootstrap_backend.txt"
   ok "Backend S3 preparado y archivos backend/*.hcl actualizados."
+
+  local account_id state_bucket assets_bucket
+  account_id="$(get_account_id)"
+  state_bucket="duoc-caro-flefil-tfstate-${account_id}"
+  assets_bucket="duoc-caro-flefil-assets-${account_id}"
+
+  evidence_box "FASE 1 — Bootstrap y Backend S3 (IE2.3.1)" \
+    "AWS S3 State Bucket : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&tab=properties" \
+    "AWS S3 Assets Bucket: https://s3.console.aws.amazon.com/s3/buckets/${assets_bucket}?region=${AWS_REGION_UI}&tab=properties" \
+    "GitHub backend.tf   : ${REPO_URL}/blob/main/backend.tf" \
+    "GitHub bootstrap.sh : ${REPO_URL}/blob/main/scripts/bootstrap_backend.sh" \
+    "Evidencia local     : evidencias/01_bootstrap_backend.txt"
 }
 
 # ------------------------------------------------------------------------------
@@ -136,6 +167,13 @@ phase_validate() {
     grep -E '^Plan:' "${EVID_DIR}/02_plan_${env}.txt"
   done
   ok "Los 4 ambientes (dev, qa, staging, prod) validaron y planificaron sin errores."
+
+  evidence_box "FASE 2 — Validación y Planes Multi-Ambiente (IL2.1.1 / IE5.2)" \
+    "GitHub locals.tf    : ${REPO_URL}/blob/main/locals.tf" \
+    "GitHub variables.tf : ${REPO_URL}/blob/main/variables.tf" \
+    "GitHub environments : ${REPO_URL}/tree/main/environments" \
+    "GitHub staging.tfvars: ${REPO_URL}/blob/main/environments/staging.tfvars" \
+    "Evidencias locales  : evidencias/02_terraform_validate.txt | evidencias/02_plan_{dev,qa,staging,prod}.txt"
 }
 
 # ------------------------------------------------------------------------------
@@ -149,6 +187,23 @@ phase_apply() {
   terraform state list | tee "${EVID_DIR}/03_state_list_dev.txt"
   terraform output -no-color | tee "${EVID_DIR}/03_outputs_dev.txt"
   ok "Despliegue de dev completado y registrado en el backend remoto S3."
+
+  local account_id state_bucket web_url api_url rds_endpoint
+  account_id="$(get_account_id)"
+  state_bucket="duoc-caro-flefil-tfstate-${account_id}"
+  web_url="$(terraform output -raw alb_sitio_estatico_url)"
+  api_url="$(terraform output -raw alb_backends_api_url)"
+  rds_endpoint="$(terraform output -raw rds_endpoint)"
+
+  evidence_box "FASE 3 — Despliegue dev y State Remoto S3 (IL2.1.2 / IE2.3.1 / IL4.1)" \
+    "Web Estático (ALB)  : ${web_url}" \
+    "Backends API (ALB)  : ${api_url}" \
+    "RDS Endpoint        : ${rds_endpoint}" \
+    "AWS S3 tfstate real : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+    "AWS Consola VPC     : https://${AWS_REGION_UI}.console.aws.amazon.com/vpcconsole/home?region=${AWS_REGION_UI}#vpcs:" \
+    "AWS Consola EC2     : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
+    "GitHub módulos      : ${REPO_URL}/blob/main/network.tf | ${REPO_URL}/tree/main/modules" \
+    "Evidencias locales  : evidencias/03_outputs_dev.txt | evidencias/03_state_list_dev.txt"
 }
 
 # ------------------------------------------------------------------------------
@@ -230,6 +285,18 @@ PYEOF
   } | tee -a "${EVID_DIR}/04_tests_en_vivo.txt"
 
   ok "Todas las pruebas en vivo (ALB Web, Docker Round-Robin, S3 Assets, State S3 y RDS MySQL) pasaron exitosamente."
+
+  evidence_box "FASE 4 — Pruebas en Vivo (IE3.1.1 / IE3.1.2 / IL4.1)" \
+    "Navegador Sitio Web : ${web_url}" \
+    "Navegador JSON Web  : ${web_url}/status.json" \
+    "Navegador API Docker: ${api_url}  (recargar F5 para ver round-robin)" \
+    "Navegador API Health: ${api_url}/health.json" \
+    "AWS Target Groups   : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#TargetGroups:" \
+    "AWS S3 Assets       : https://s3.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}&prefix=manifests/" \
+    "AWS S3 State        : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+    "AWS RDS MySQL       : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:" \
+    "GitHub data.tf      : ${REPO_URL}/blob/main/data.tf | ${REPO_URL}/blob/main/storage.tf" \
+    "Evidencia local     : evidencias/04_tests_en_vivo.txt"
 }
 
 # ------------------------------------------------------------------------------
@@ -261,6 +328,11 @@ phase_drift() {
   } | tee "${EVID_DIR}/05_drift_deteccion_y_correccion.txt"
 
   ok "Discrepancia (drift) detectada, corregida declarativamente e idempotencia confirmada."
+
+  evidence_box "FASE 5 — Detección y Corrección de Drift (IE2.3.2)" \
+    "AWS Security Group  : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#SecurityGroup:groupId=${sg_web_id}" \
+    "GitHub Bitácora     : ${REPO_URL}/blob/main/BITACORA_DEPURACION.md" \
+    "Evidencia local     : evidencias/05_drift_deteccion_y_correccion.txt"
 }
 
 # ------------------------------------------------------------------------------
@@ -294,6 +366,12 @@ phase_debug() {
   } | tee "${EVID_DIR}/06_debugging_y_validaciones.txt"
 
   ok "Evidencias de debugging (console, validaciones defensivas y TF_LOG) registradas."
+
+  evidence_box "FASE 6 — Debugging, Validaciones y Causa Raíz (IL3.3.1 / IL3.3.2)" \
+    "GitHub Bitácora     : ${REPO_URL}/blob/main/BITACORA_DEPURACION.md" \
+    "GitHub variables.tf : ${REPO_URL}/blob/main/variables.tf" \
+    "GitHub precondition : ${REPO_URL}/blob/main/modules/servidor/main.tf" \
+    "Evidencia local     : evidencias/06_debugging_y_validaciones.txt"
 }
 
 # ------------------------------------------------------------------------------
@@ -338,6 +416,78 @@ phase_item2() {
   } | tee -a "${EVID_DIR}/07_item2_modificacion_en_vivo.txt"
 
   ok "Ítem II validado en vivo: 3 backends balanceando, política de seguridad 8080 aplicada y región parametrizable."
+
+  local sg_api_id
+  sg_api_id="$(terraform output -json security_groups_ids | jq -r '.backend')"
+
+  evidence_box "FASE 7 — Ítem II: Modificación Parametrizada en Vivo" \
+    "Navegador 3 Backends: ${api_url}  (recargar F5 -> nodos #1, #2 y #3)" \
+    "Navegador JSON API  : ${api_url}/health.json" \
+    "AWS EC2 (4 running) : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
+    "AWS SG regla 8080   : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#SecurityGroup:groupId=${sg_api_id}" \
+    "GitHub módulo SG    : ${REPO_URL}/tree/main/modules/security_group" \
+    "Evidencia local     : evidencias/07_item2_modificacion_en_vivo.txt"
+}
+
+# ------------------------------------------------------------------------------
+# RESUMEN CONSOLIDADO DE EVIDENCIAS (GENERADO AL TERMINAR all / auto)
+# ------------------------------------------------------------------------------
+write_final_summary() {
+  local account_id state_bucket bucket_assets web_url api_url rds_endpoint sg_web_id sg_api_id summary_file
+  account_id="$(get_account_id)"
+  state_bucket="duoc-caro-flefil-tfstate-${account_id}"
+  bucket_assets="$(terraform output -json s3_assets_bucket | jq -r '.bucket_name')"
+  web_url="$(terraform output -raw alb_sitio_estatico_url)"
+  api_url="$(terraform output -raw alb_backends_api_url)"
+  rds_endpoint="$(terraform output -raw rds_endpoint)"
+  sg_web_id="$(terraform output -json security_groups_ids | jq -r '.static_web')"
+  sg_api_id="$(terraform output -json security_groups_ids | jq -r '.backend')"
+  summary_file="${EVID_DIR}/RESUMEN_EVIDENCIAS_EFT.md"
+
+  cat > "${summary_file}" <<EOF
+# Resumen de Evidencias en Vivo — EFT AUY1103
+
+- **Fecha ejecución:** $(date -Iseconds)
+- **Cuenta AWS:** \`${account_id}\` | **Región:** \`${AWS_REGION_UI}\`
+- **Repositorio GitHub:** ${REPO_URL}
+
+## URLs en Vivo (Abrir en Navegador)
+- **Sitio Web Estático (Nginx):** ${web_url}
+- **JSON de Estado Web:** ${web_url}/status.json
+- **Backends Docker (Round-Robin 3 nodos):** ${api_url}
+- **JSON de Salud Backends:** ${api_url}/health.json
+- **Endpoint RDS MySQL 8.0:** \`${rds_endpoint}\`
+
+## Enlaces Directos a Consola AWS
+- **S3 Backend Remoto (\`terraform.tfstate\`):** https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/
+- **S3 Assets (\`manifests/\` y \`assets/\`):** https://s3.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}
+- **VPC y Subredes:** https://${AWS_REGION_UI}.console.aws.amazon.com/vpcconsole/home?region=${AWS_REGION_UI}#vpcs:
+- **Instancias EC2 (4 activas tras Ítem II):** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:
+- **Load Balancers:** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#LoadBalancers:
+- **Target Groups (Health Checks):** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#TargetGroups:
+- **Security Group Web (Drift reconciliado):** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#SecurityGroup:groupId=${sg_web_id}
+- **Security Group API (Regla 8080 Ítem II):** https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#SecurityGroup:groupId=${sg_api_id}
+- **RDS MySQL 8.0:** https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:
+
+## Enlaces Directos al Código en GitHub
+- **Backend Remoto:** ${REPO_URL}/blob/main/backend.tf
+- **Data Sources (6):** ${REPO_URL}/blob/main/data.tf
+- **Funciones Internas y Matriz 4 Ambientes:** ${REPO_URL}/blob/main/locals.tf
+- **Módulos del Registry + Red:** ${REPO_URL}/blob/main/network.tf
+- **Módulos Locales (\`security_group\` y \`servidor\`):** ${REPO_URL}/tree/main/modules
+- **Ambientes (\`dev\`, \`qa\`, \`staging\`, \`prod\`):** ${REPO_URL}/tree/main/environments
+- **Bitácora de Depuración:** ${REPO_URL}/blob/main/BITACORA_DEPURACION.md
+EOF
+
+  evidence_box "RESUMEN CONSOLIDADO DE EVIDENCIAS (INFRAESTRUCTURA ACTIVA)" \
+    "Sitio Web Estático  : ${web_url}" \
+    "Backends Docker (x3): ${api_url}" \
+    "AWS S3 tfstate      : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+    "AWS S3 Assets       : https://s3.console.aws.amazon.com/s3/buckets/${bucket_assets}?region=${AWS_REGION_UI}" \
+    "AWS EC2 / ALBs      : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
+    "AWS RDS MySQL       : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:" \
+    "GitHub Repositorio  : ${REPO_URL}" \
+    "Resumen guardado en : evidencias/RESUMEN_EVIDENCIAS_EFT.md"
 }
 
 # ------------------------------------------------------------------------------
@@ -357,6 +507,14 @@ phase_destroy() {
   remaining="$(terraform state list | wc -l | tr -d ' ')"
   if [[ "${remaining}" == "0" ]]; then
     ok "Infraestructura destruida al 100% (0 recursos remanentes en el state remoto S3)."
+    local account_id state_bucket
+    account_id="$(get_account_id)"
+    state_bucket="duoc-caro-flefil-tfstate-${account_id}"
+    evidence_box "FASE 8 — Desmantelamiento Completo (IL2.1.2)" \
+      "AWS EC2 (sin activos): https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
+      "AWS RDS (eliminado)  : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#databases:" \
+      "AWS S3 State vacío   : https://s3.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
+      "Evidencia local      : evidencias/08_terraform_destroy.txt"
   else
     fail "Aún quedan ${remaining} recursos en el state."
   fi
@@ -386,6 +544,7 @@ case "${PHASE}" in
     phase_debug;     pause_step
     phase_item2
     banner "DEMOSTRACIÓN EFT COMPLETADA (INFRAESTRUCTURA ACTIVA EN AWS)"
+    write_final_summary
     info "La infraestructura permanece desplegada para revisión en consola AWS / navegador."
     info "Cuando finalices la revisión con el docente, ejecuta aparte:"
     echo -e "  ${BOLD}./scripts/demo_eft.sh destroy${NC}"
