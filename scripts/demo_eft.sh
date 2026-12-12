@@ -13,8 +13,8 @@
 #   drift       Simula drift manual en AWS, lo detecta (refresh-only) y lo corrige
 #   debug       Demuestra terraform console, TF_LOG=INFO y validaciones defensivas
 #   item2       Aplica mejora parametrizada en vivo (3 backends + regla SG 8080 + plan región)
-#   destroy     Desmantela toda la infraestructura y verifica state vacío
-#   all         Ejecuta TODAS las fases en orden (con pausas interactivas salvo --auto)
+#   destroy     Desmantela toda la infraestructura y verifica state vacío (aparte de all)
+#   all         Ejecuta bootstrap -> validate -> apply -> test -> drift -> debug -> item2 (SIN destroy)
 # ==============================================================================
 
 set -euo pipefail
@@ -380,9 +380,11 @@ case "${PHASE}" in
     phase_test;      pause_step
     phase_drift;     pause_step
     phase_debug;     pause_step
-    phase_item2;     pause_step
-    phase_destroy
-    banner "DEMOSTRACIÓN COMPLETA EFT FINALIZADA CON ÉXITO (100%)"
+    phase_item2
+    banner "DEMOSTRACIÓN EFT COMPLETADA (INFRAESTRUCTURA ACTIVA EN AWS)"
+    info "La infraestructura permanece desplegada para revisión en consola AWS / navegador."
+    info "Cuando finalices la revisión con el docente, ejecuta aparte:"
+    echo -e "  ${BOLD}./scripts/demo_eft.sh destroy${NC}"
     ;;
   *)
     echo "Uso: $0 {bootstrap|validate|apply|test|drift|debug|item2|destroy|all} [--auto]"
