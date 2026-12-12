@@ -218,7 +218,8 @@ phase_apply() {
   evidence_box "FASE 3 — Despliegue dev y State Remoto S3 (IL2.1.2 / IE2.3.1 / IL4.1)" \
     "Web Estático (ALB)  : ${web_url}" \
     "Backends API (ALB)  : ${api_url}" \
-    "RDS Endpoint        : ${rds_endpoint}" \
+    "RDS Endpoint (TCP)  : ${rds_endpoint}  (puerto MySQL 3306, no HTTP)" \
+    "AWS Consola RDS     : https://${AWS_REGION_UI}.console.aws.amazon.com/rds/home?region=${AWS_REGION_UI}#database:id=duoc-caro-flefil-dev-mysql;is-cluster=false" \
     "AWS S3 tfstate real : https://${AWS_REGION_UI}.console.aws.amazon.com/s3/buckets/${state_bucket}?region=${AWS_REGION_UI}&prefix=eft/dev/" \
     "AWS Consola VPC     : https://${AWS_REGION_UI}.console.aws.amazon.com/vpcconsole/home?region=${AWS_REGION_UI}#vpcs:" \
     "AWS Consola EC2     : https://${AWS_REGION_UI}.console.aws.amazon.com/ec2/home?region=${AWS_REGION_UI}#Instances:" \
