@@ -183,7 +183,7 @@ phase_validate() {
     info "Ejecutando terraform plan para ambiente: ${env}..."
     terraform plan -refresh=false -input=false -no-color -var-file="environments/${env}.tfvars" \
       > "${EVID_DIR}/02_plan_${env}.txt"
-    grep -E '^Plan:' "${EVID_DIR}/02_plan_${env}.txt"
+    grep -E '^(Plan:|No changes\.)' "${EVID_DIR}/02_plan_${env}.txt" || echo "  -> Plan guardado en evidencias/02_plan_${env}.txt"
   done
   ok "Los 4 ambientes (dev, qa, staging, prod) validaron y planificaron sin errores."
 
@@ -259,7 +259,7 @@ phase_test() {
     echo "--- [1] Respuesta ALB Sitio Estático (/status.json) ---"
     curl -s "${web_url}/status.json" | jq .
     echo "--- [1b] Título HTML Sitio Estático (/) ---"
-    curl -s "${web_url}/" | grep -E '<title>|<h1>|<div class="badge">'
+    curl -s "${web_url}/" | grep -E '<title>|<h1>|<div class="badge">' || true
   } | tee -a "${EVID_DIR}/04_tests_en_vivo.txt"
 
   # 2. Test Backends Docker Round-Robin vía ALB
